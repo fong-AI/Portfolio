@@ -1,0 +1,25 @@
+# Pham Gia Phong — AI Engineer (LLM & Agentic Systems)
+
+> phamgiaphong.ai — AI Engineer specializing in LLMs, Multi-Agent Systems & Enterprise RAG.
+> Google ADK orchestration, Model Context Protocol (MCP), and offline edge AI pipelines on Dyno Humanoid.
+
+## Operator Profile
+- Name: Pham Gia Phong
+- Title: AI Engineer
+- Affiliation: VinDynamics (Vingroup)
+- Location: Thanh Xuan, Hanoi, Vietnam
+- Contact: phongpg2003@gmail.com | (+84) 374 690 918
+- GitHub: https://github.com/fong-AI
+- Specialization: Multi-Agent Architectures (Google ADK, LangGraph), Model Context Protocol (MCP), Agent-to-Agent (A2A) Protocol, Enterprise RAG (Qdrant & LlamaIndex), Large Language Models (LLMs/VLMs), Embodied AI & Offline Edge Robotics (Dyno).
+
+## Flagship Systems
+1. MMVN Shopping Assistant: Multi-agent system (Google ADK) handling bilingual VN/EN product search, cart, and automated checkout. A2A protocol with context caching for cost and latency optimization.
+2. AI Knowledge Hub: Enterprise RAG platform managing 300+ vector collections in Qdrant with Semantic Router and Claude MCP server integration.
+3. CLS Legal AI Chatbot: National legal document intelligence system combining LLM and Knowledge Graphs with 95% digitization accuracy. Awarded 1st Place Champion (AI Guru 2026).
+4. Dyno Humanoid Robot: Built end-to-end offline AI software pipeline for VinDynamics' first humanoid robot deployed at Vinpearl Safari Phu Quoc and Vin33 VIP event, bringing embedded hardware reliability to AI systems.
+5. CES EduAI: Multi-model AI education platform with 75+ templates, serving 12,000+ active users.
+
+## Machine Surfaces
+- MCP tool server: https://phamgiaphong.ai/api/mcp/
+- Structured JSON-LD: Served in document head on every route
+- llms.txt: https://phamgiaphong.ai/llms.txt

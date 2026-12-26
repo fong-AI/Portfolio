@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pham Gia Phong — AI Engineer (AI for Software Engineering) — FPT Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0mm;
+    }
+    :root {
+      --font-serif: "Merriweather", "Times New Roman", Times, Georgia, serif;
+      --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --ink: #000000;
+      --muted: #222222;
+      --soft: #333333;
+      --accent: #000000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      background: #e9edf2;
+      line-height: 1.40;
+      font-size: 9.3pt;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* ============ TOOLBAR (ẩn khi in) ============ */
+    .toolbar {
+      position: sticky; top: 0; z-index: 100;
+      background: #0f172a; color: #fff;
+      padding: 10px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-family: var(--font-sans); font-size: 13.5px;
+    }
+    .toolbar-title { font-weight: 600; display: flex; align-items: center; gap: 12px; }
+    .toolbar-badge {
+      background: var(--accent); color: #fff;
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;
+    }
+    .btn-download {
+      background: #16a34a; color: #fff !important; text-decoration: none !important;
+      padding: 7px 18px; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover { background: #15803d; box-shadow: 0 2px 8px rgba(22,163,74,0.4); }
+    .btn-print {
+      background: #2563eb; color: #fff; border: none;
+      padding: 7px 18px; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 13px; transition: all 0.2s;
+    }
+    .btn-print:hover { background: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+    /* ============ PAGE LAYOUT ============ */
+    .cv-wrapper {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 24px 0 50px; gap: 28px;
+    }
+    .sheet {
+      width: 210mm; min-height: 297mm;
+      background: #fff;
+      padding: 13mm 17mm 12mm;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.10);
+      position: relative;
+      display: flex; flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* ============ HEADER (trang 1) ============ */
+    header.cv-header {
+      text-align: center;
+      margin-bottom: 11px; padding-bottom: 7px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h1.name {
+      font-family: var(--font-serif);
+      font-size: 22pt; font-weight: 700;
+      letter-spacing: 2.2px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .contact-line {
+      font-size: 8.8pt; color: var(--muted);
+      font-family: var(--font-sans); line-height: 1.5;
+    }
+    .contact-sep { margin: 0 7px; color: #a0aec0; }
+    /* ============ RUNNING HEADER (trang 2) ============ */
+    .page2-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-bottom: 9px;
+      font-family: var(--font-sans); font-size: 8.8pt; color: var(--muted);
+    }
+    .page2-header strong {
+      color: var(--accent); font-size: 9.8pt;
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    /* ============ SECTIONS ============ */
+    section { margin-bottom: 8.5px; }
+    h2.section-title {
+      font-family: var(--font-serif);
+      font-size: 10.2pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px; margin-bottom: 4px;
+    }
+    .section-hint {
+      font-family: var(--font-sans); font-size: 8.1pt;
+      color: var(--soft); font-style: italic;
+      margin: -2px 0 4px;
+    }
+    /* ============ ENTRIES ============ */
+    .entry { margin-bottom: 6px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 9.6pt;
+    }
+    .org-name { font-weight: 700; color: var(--ink); }
+    .org-link { font-size: 8.2pt; font-weight: 400; margin-left: 5px; }
+    .entry-location { font-weight: 400; color: var(--muted); font-size: 8.8pt; text-align: right; }
+    .entry-sub {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 9.0pt; color: var(--muted); margin-bottom: 2px;
+    }
+    .entry-role { font-style: italic; font-weight: 600; }
+    .entry-date { font-style: italic; text-align: right; font-size: 8.8pt; color: var(--muted); }
+    .stack {
+      font-family: var(--font-sans);
+      font-size: 8.3pt; color: var(--muted);
+      margin: 1px 0 2px;
+    }
+    .stack b { color: var(--ink); }
+    /* ============ BULLETS ============ */
+    ul.bullets { margin: 0; padding-left: 15px; list-style-type: disc; }
+    ul.bullets li {
+      font-size: 8.9pt; line-height: 1.36;
+      margin-bottom: 1.5px;
+      color: #1a202c;
+    }
+    ul.bullets li:last-child { margin-bottom: 0; }
+    ul.bullets li b { color: var(--ink); }
+    /* ============ SKILLS ============ */
+    .skills-block { font-size: 8.9pt; line-height: 1.46; }
+    .skill-row { margin-bottom: 2.5px; }
+    .skill-row strong {
+      font-weight: 700; color: var(--ink);
+      display: inline-block; min-width: 155px;
+    }
+    /* ============ PRINT ============ */
+    @media print {
+      :root {
+        --ink: #000000 !important;
+        --muted: #000000 !important;
+        --soft: #000000 !important;
+        --accent: #000000 !important;
+      }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      h1, h2, h3, p, span, li, a, b, strong, div {
+        color: #000000 !important;
+      }
+      a {
+        text-decoration: none !important;
+      }
+      .toolbar { display: none !important; }
+      .cv-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .sheet {
+        width: 100% !important;
+        max-width: 210mm !important;
+        min-height: 0 !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+        padding: 8mm 14mm 6mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        position: relative !important;
+      }
+      .sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .page-footer-note { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>Pham Gia Phong — CV Harvard</span>
+      <span class="toolbar-badge">FPT Software AI Center • AI for SE</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="/CV_PhamGiaPhong_FPT_EN.pdf" download="CV_PhamGiaPhong_FPT_EN.pdf" class="btn-download">
+        ⬇ Tải PDF chuẩn ATS (Khuyên dùng)
+      </a>
+      <button class="btn-print" onclick="window.print()">🖨 In (Ctrl + P)</button>
+    </div>
+  </div>
+
+  <div class="cv-wrapper">
+
+    <!-- =======================================================================
+         PAGE 1: HEADER -> EDUCATION -> HONORS -> WORK EXPERIENCE (TAILORED FOR AI FOR SE)
+         ======================================================================= -->
+    <div class="sheet" id="page-1">
+
+      <!-- HEADER -->
+      <header class="cv-header">
+        <h1 class="name">Pham Gia Phong</h1>
+        <div class="contact-line">
+          100 Nguyen Huy Tuong, Thanh Xuan, Hanoi, Vietnam
+          <span class="contact-sep">|</span> (+84) 96 195 0403
+          <span class="contact-sep">|</span> <a href="mailto:phongpg2003@gmail.com">phongpg2003@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <a href="https://github.com/fong-AI" target="_blank">github.com/fong-AI</a>
+          <span class="contact-sep">|</span>
+          <a href="https://www.linkedin.com/in/phong-pham-ai-dev-121910f" target="_blank">linkedin.com/in/phong-pham-ai-dev-121910f</a>
+        </div>
+      </header>
+
+      <!-- 1. EDUCATION -->
+      <section>
+        <h2 class="section-title">Education</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Thuy Loi University</span>
+            <span class="entry-location">Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Bachelor of Science in Artificial Intelligence and Data Science</span>
+            <span class="entry-date">October 2021 &ndash; August 2025</span>
+          </div>
+          <ul class="bullets">
+            <li><b>GPA:</b> 3.4 / 4.0 &nbsp;|&nbsp; Major in Artificial Intelligence and Data Science</li>
+            <li><b>Coursework:</b> Software Engineering, Data Structures &amp; Algorithms, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. HONORS & AWARDS -->
+      <section>
+        <h2 class="section-title">Honors &amp; Awards</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">1st Prize &ndash; Legal Chatbot Development Competition for Businesses</span>
+            <span class="entry-location">July 2026</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Issued by AI Guru &mdash; National Level Competition</span>
+            <span class="entry-date">Team Lead</span>
+          </div>
+          <ul class="bullets">
+            <li>Built a Vietnamese legal RAG pipeline combining Hybrid Search (Qdrant + BM25) and a Cross-Encoder Reranker to minimize hallucinations; achieved 90.74% hit-rate and 0.75 MRR across 54 evaluation test cases.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. WORK EXPERIENCE -->
+      <section>
+        <h2 class="section-title">Work Experience</h2>
+
+        <!-- VinDynamics -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">VinDynamics</span>
+            <span class="entry-location">Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">AI Engineer</span>
+            <span class="entry-date">May 2026 &ndash; Present</span>
+          </div>
+          <ul class="bullets">
+            <li>Built an OpenAI-compatible offline LLM/VLM inference server on Jetson AGX Orin (FastAPI, Transformers) for the Dyno robot at Vinpearl Safari Phu Quoc; benchmarked and served Qwen-VL (4-bit AWQ), cutting VRAM from 8.27 GiB to 4.13 GiB (-50%) at 10.9 tokens/s and 2.79s latency for tour narration.</li>
+            <li>Engineered a real-time edge Face ID client (vd-face-client) on Jetson AGX Orin for Vin33 VIP check-in: read 1080p 30 FPS frames from a POSIX shared-memory ring (/camera_front), chained TensorRT SCRFD, ByteTrack, Depth-Anything-V2, and QualityGate, queried the Event API via Voter best-frame accumulation, and published results to ROS2 topics.</li>
+            <li>Built robot event monitoring and telemetry tooling (Zenoh &amp; Gradio) to track hardware thermals, sensor event pipelines, and operational interaction logs.</li>
+          </ul>
+        </div>
+
+        <!-- Magenest — Tailored to Solution Architecture & AI for SE Leadership -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Magenest</span>
+            <span class="entry-location">Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">AI Tech Lead</span>
+            <span class="entry-date">August 2025 &ndash; April 2026</span>
+          </div>
+          <ul class="bullets">
+            <li>Designed 4-tier enterprise software architectures across UI (React), API backend (FastAPI), AI storage (Qdrant, pgvector), and cloud hosting (Docker, CMC Cloud).</li>
+            <li>Led engineering team implementing AI-assisted developer tools and internal RAG systems, coordinating across frontend, QA, and product teams.</li>
+            <li>Introduced team workflows for AI coding assistants (Claude MCP, Cursor), establishing review practices that improved delivery speed and code quality.</li>
+            <li>Architected the AI Knowledge Hub (indexing 300+ repositories via MCP) and MMVN multi-agent assistant under strict performance and latency targets.</li>
+          </ul>
+        </div>
+
+        <!-- CMC ATI -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">CMC ATI</span>
+            <span class="entry-location"><a href="https://cmcati.vn" target="_blank" class="org-link">cmcati.vn</a> &nbsp;|&nbsp; Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">AI Engineer (Full-time)</span>
+            <span class="entry-date">January 2025 &ndash; June 2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Optimized and deployed text and speech models onto ARM embedded hardware (Raspberry Pi 4, Orange Pi 5) for a virtual assistant deployed at the National Assembly of Vietnam.</li>
+            <li>Authored technical integration specifications, benchmark reports (latency, RAM, intent accuracy), and clean architecture documentation for government stakeholders.</li>
+          </ul>
+        </div>
+
+        <!-- CES Global -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">CES Global</span>
+            <span class="entry-location"><a href="https://cesglobal.com.vn" target="_blank" class="org-link">cesglobal.com.vn</a> &nbsp;|&nbsp; Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">AI Engineer (Part-time, Evenings)</span>
+            <span class="entry-date">November 2024 &ndash; June 2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Engineered scalable application backends for educational SaaS platforms (AIGate, CESEdu) serving 12,000+ registered users, with 75+ prompt templates routed across multi-model LLM APIs.</li>
+            <li>Designed automated data-collection and processing pipelines (n8n, Python scrapers, cron jobs) producing domain evaluation and fine-tuning datasets.</li>
+          </ul>
+        </div>
+
+        <!-- Across Lab -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Across Lab</span>
+            <span class="entry-location"><a href="https://across-lab.org" target="_blank" class="org-link">across-lab.org</a> &nbsp;|&nbsp; Hanoi, Vietnam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Computer Modeling and Simulation Researcher</span>
+            <span class="entry-date">October 2023 &ndash; September 2024</span>
+          </div>
+          <ul class="bullets">
+            <li>Developed agent-based spatial simulation models (Gama/GAML, QGIS, Unity 3D) modeling complex population behaviors for academic research.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="page-footer-note">
+        <span>Pham Gia Phong &mdash; Curriculum Vitae</span>
+        <span>Page 1 of 2</span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         PAGE 2: KEY TECHNICAL PROJECTS (AI FOR SE & ENTERPRISE TOOLS FOCUS) -> SKILLS -> CERTS
+         ======================================================================= -->
+    <div class="sheet" id="page-2">
+
+      <div class="page2-header">
+        <strong>Pham Gia Phong</strong>
+        <span>Curriculum Vitae &mdash; Page 2 of 2</span>
+      </div>
+
+      <!-- 4. KEY TECHNICAL PROJECTS -->
+      <section>
+        <h2 class="section-title">Key Technical Projects</h2>
+
+        <!-- Project 1: AI Knowledge Hub & MCP Developer Tools (TOP SHOWCASE FOR AI FOR SE) -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">AI Knowledge Hub &mdash; Enterprise RAG &amp; MCP Developer Platform</span>
+            <span class="entry-location">Magenest</span>
+          </div>
+          <div class="stack"><b>Stack:</b> FastAPI, Qdrant Vector DB, PostgreSQL (pgvector), React, Claude MCP Server, Odoo 13 ERP, Docker</div>
+          <ul class="bullets">
+            <li><b>Developer-Facing RAG &amp; Codebase Search:</b> Built an internal dev-assist platform indexing 300+ software repositories and technical docs; implemented hybrid search (Qdrant vector + BM25) achieving a 91% retrieval hit rate.</li>
+            <li><b>MCP Server &amp; Semantic Routing:</b> Developed a custom Model Context Protocol (MCP) server connecting Claude Desktop directly to codebase indexes for code exploration; integrated a Semantic Router to dispatch technical vs. ERP queries with sub-second response times.</li>
+          </ul>
+        </div>
+
+        <!-- Project 2: MMVN Multi-Agent Assistant -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">MMVN Multi-Agent Shopping Assistant</span>
+            <span class="entry-location">Magenest &nbsp;|&nbsp; Live: <a href="https://online.mmvietnam.com/" target="_blank">online.mmvietnam.com</a></span>
+          </div>
+          <div class="stack"><b>Client:</b> MM Mega Market Vietnam &nbsp;|&nbsp; <b>Stack:</b> Google GenAI SDK (ADK), LlamaIndex, A2A Protocol, Redis, Docker, FastAPI</div>
+          <ul class="bullets">
+            <li><b>Multi-Agent Orchestration &amp; Tool Use:</b> Built the mmvn_b2c_agent system via Google GenAI SDK (ADK) and A2A protocol, breaking down complex shopping flows into catalog search, cart, and checkout sub-agents using JSON Schema tool-calling; achieved 95% routing and tool-call accuracy.</li>
+            <li><b>Cost &amp; Latency Optimization:</b> Integrated LlamaIndex RAG with Gemini static prompt context caching; reduced end-to-end latency from 15.7s to 7.3s (&gt;50% faster), lowered token costs by 10%, and maintained 91% faithfulness on promotion and policy queries.</li>
+          </ul>
+        </div>
+
+        <!-- Project 3: Dyno Humanoid Robot -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Dyno Robot &mdash; Offline VLM Inference Server &amp; Edge Face ID Client</span>
+            <span class="entry-location">VinDynamics</span>
+          </div>
+          <div class="stack"><b>Stack:</b> Python, FastAPI, Jetson AGX Orin, Qwen-VL (AWQ 4-bit), TensorRT 10, SCRFD, ByteTrack, Depth-Anything-V2, POSIX SHM, Zenoh, ROS2</div>
+          <ul class="bullets">
+            <li><b>Offline VLM Inference Server:</b> Built a local OpenAI-compatible inference server on Jetson AGX Orin (FastAPI, Transformers); benchmarked Qwen-VL (4-bit AWQ), cutting VRAM from 8.27 GiB to 4.13 GiB (&minus;50%) while sustaining 10.9 tokens/s throughput at 2.79s latency; processed JSON sensory events to generate Vietnamese tour narration dispatched over Zenoh.</li>
+            <li><b>Edge Face ID Client &amp; Vin33 Check-in:</b> Engineered a multithreaded edge Face ID client streaming 1080p 30 FPS frames from a POSIX shared-memory ring (/camera_front); chained TensorRT SCRFD, ByteTrack, Depth-Anything-V2 nearest-person gating, and QualityGate; utilized Voter best-frame accumulation to query the Vindynamics Event API and published results to ROS2 topics (/vin33/faceid_result), achieving ~300ms latency with 99%+ verification precision.</li>
+          </ul>
+        </div>
+
+        <!-- Project 4: VCS AI Vision -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">VCS AI Vision &mdash; Automated Infrastructure Inspection</span>
+            <span class="entry-location">VinFast / VCS</span>
+          </div>
+          <div class="stack"><b>Stack:</b> TensorRT Engines (FP16), YOLO, EfficientNetV2, OpenCV DNN, FastAPI, Docker</div>
+          <ul class="bullets">
+            <li><b>Video Analytics Service:</b> Built a FastAPI service analyzing CCTV video feeds to inspect EV charging signage, parking slots, fire doors, and signal lights across VinFast basements.</li>
+            <li><b>High-Throughput TensorRT Pipeline:</b> Deployed 3 TensorRT FP16 engines (YOLO detector &rarr; light detector &rarr; EfficientNetV2 classifier) with letterbox preprocessing, OpenCV DNN NMS, and multi-frame voting logic.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. TECHNICAL SKILLS -->
+      <section>
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-block">
+          <div class="skill-row"><strong>AI for SE &amp; LLM Tooling:</strong> Model Context Protocol (MCP), Agent-to-Agent (A2A), Google ADK, LangChain, LlamaIndex, Prompt Engineering, Semantic Routing, AI-Assisted Coding (Cursor, Copilot SDLC)</div>
+          <div class="skill-row"><strong>Architecture &amp; Full-Stack:</strong> FastAPI, Python, C++, React, RESTful APIs, WebSockets, 4-Tier Architecture (UI, App Server, AI Server, Cloud Infra), Microservices, Clean Code</div>
+          <div class="skill-row"><strong>RAG &amp; Databases:</strong> Qdrant Vector DB, PostgreSQL (pgvector), Hybrid Search (BM25 + Dense Vectors), Semantic Caching, Odoo 13 ERP</div>
+          <div class="skill-row"><strong>MLOps &amp; Edge AI:</strong> TensorRT 10 (FP16 Engines), ONNX Runtime, 4-bit Quantization (AWQ), ROS2 (Humble), Jetson AGX Orin, YOLOv8, SCRFD, ByteTrack, OpenCV</div>
+          <div class="skill-row"><strong>DevOps &amp; Cloud:</strong> Docker &amp; Docker Compose, Linux (Ubuntu), Git, CI/CD Pipelines, CMC Cloud, AWS, Google Cloud, Telemetry &amp; Monitoring</div>
+          <div class="skill-row"><strong>Languages &amp; Core:</strong> Python, C++, C#, SQL, JavaScript, PHP &nbsp;|&nbsp; PyTorch, Hugging Face, Data Structures &amp; Algorithms, English Communication</div>
+        </div>
+      </section>
+
+      <!-- 6. CERTIFICATIONS -->
+      <section>
+        <h2 class="section-title">Certifications</h2>
+        <ul class="bullets">
+          <li>Generative AI with LLMs &mdash; AWS &times; DeepLearning.AI</li>
+          <li>Introduction to Generative AI &nbsp;|&nbsp; Generative AI for Developers &mdash; DeepLearning.AI</li>
+          <li>Introduction to Machine Learning &nbsp;|&nbsp; Deep Learning &mdash; DeepLearning.AI</li>
+        </ul>
+      </section>
+
+      <div class="page-footer-note">
+        <span>Pham Gia Phong &mdash; Curriculum Vitae</span>
+        <span>Page 2 of 2</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

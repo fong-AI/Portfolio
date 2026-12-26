@@ -1,41 +1,95 @@
+"use client"
+
+import { useState } from "react"
 import { personal } from "@/data/personal"
+import { Copy, Check, ArrowUpRight, Mail, Phone, MapPin } from "lucide-react"
+import GithubIcon from "@/components/icons/GithubIcon"
+import { useLanguage } from "@/context/LanguageContext"
+import { translations } from "@/data/translations"
 
 export default function Contact() {
+  const [copied, setCopied] = useState(false)
+  const { lang } = useLanguage()
+  const t = translations[lang]
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText(personal.email)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   return (
-    <section id="contact" className="py-24 px-6 max-w-6xl mx-auto">
-      <div className="rounded-2xl border border-white/8 bg-gradient-to-br from-zinc-900/80 to-zinc-900/40 p-12 text-center">
-        <h2 className="text-3xl font-bold text-white mb-3">Let&apos;s Work Together</h2>
-        <p className="text-zinc-400 max-w-md mx-auto mb-8 leading-relaxed">
-          Available for freelance projects and full-time positions.
-          I&apos;d love to hear about what you&apos;re building.
-        </p>
+    <section id="contact" className="relative py-20 md:py-24">
+      <div className="border border-[rgba(244,245,247,0.14)] bg-[#131519] p-8 md:p-12 shadow-2xl">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+          
+          {/* Copy info */}
+          <div className="space-y-4 max-w-[620px]">
+            <p className="label-mono text-[11px] text-[#AEB4BD] uppercase tracking-[0.14em]">
+              {t.contact.kicker}
+            </p>
+            <h2 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-[#F4F5F7] leading-tight">
+              {t.contact.title}
+            </h2>
+            <p className="text-[15px] leading-relaxed text-[#C6CAD2]">
+              {t.contact.description}
+            </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <a
-            href={`mailto:${personal.email}`}
-            className="inline-flex items-center gap-2 px-8 py-3 bg-violet-600 text-white rounded-lg font-semibold text-sm hover:bg-violet-500 transition-colors"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-            Send Email
-          </a>
-          <a
-            href={personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-8 py-3 border border-white/15 text-zinc-300 rounded-lg font-semibold text-sm hover:border-white/30 hover:text-white transition-all"
-          >
-            <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-            GitHub Profile
-          </a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-mono text-xs text-[#7E8695]">
+              <span className="flex items-center gap-1.5 text-[#C6CAD2]">
+                <Mail className="h-3.5 w-3.5 text-[#7E8695]" />
+                {personal.email}
+              </span>
+              <span className="flex items-center gap-1.5 text-[#C6CAD2]">
+                <Phone className="h-3.5 w-3.5 text-[#7E8695]" />
+                {personal.phone}
+              </span>
+              <span className="flex items-center gap-1.5 text-[#7E8695]">
+                <MapPin className="h-3.5 w-3.5 text-[#7E8695]" />
+                {personal.location}
+              </span>
+            </div>
+          </div>
+
+          {/* Action buttons */}
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <a
+              href={`mailto:${personal.email}`}
+              className="inline-flex items-center gap-2 bg-[#F4F5F7] px-6 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0B0C0E] no-underline transition-transform duration-200 hover:-translate-y-0.5"
+            >
+              <Mail className="h-4 w-4" />
+              <span>{t.contact.emailMe}</span>
+            </a>
+
+            <button
+              type="button"
+              onClick={handleCopyEmail}
+              className="cursor-pointer border border-[#AEB4BD] px-5 py-3.5 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#F4F5F7] no-underline transition-colors hover:border-[#E9EBEF] hover:bg-white/5"
+            >
+              {copied ? (
+                <span className="flex items-center gap-1.5 text-emerald-400">
+                  <Check className="h-3.5 w-3.5" /> {t.contact.copied}
+                </span>
+              ) : (
+                <span className="flex items-center gap-1.5">
+                  <Copy className="h-3.5 w-3.5 text-[#7E8695]" /> {t.contact.copyEmail}
+                </span>
+              )}
+            </button>
+
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label-mono flex items-center gap-1.5 border border-[rgba(244,245,247,0.1)] px-4 py-3.5 text-[11px] text-[#7E8695] no-underline hover:border-[#AEB4BD] hover:text-[#F4F5F7]"
+            >
+              <GithubIcon className="h-3.5 w-3.5" />
+              <span>GitHub</span>
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
+          </div>
+
         </div>
-
-        {personal.location && (
-          <p className="mt-8 text-xs text-zinc-600">{personal.location}</p>
-        )}
       </div>
     </section>
   )

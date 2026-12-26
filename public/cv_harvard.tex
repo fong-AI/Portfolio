@@ -1,0 +1,226 @@
+\documentclass[a4paper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{geometry}
+
+% Harvard standard margins: căn lề cân đối, chống tràn mép trang
+\geometry{a4paper, margin=0.52in, top=0.44in, bottom=0.48in, footskip=0.15in}
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting - Harvard style horizontal rule (100% Monochrome Black for ATS)
+\titleformat{\section}{
+  \vspace{-6pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-3.5pt}]
+
+% Custom itemize and subheading commands (tinh chỉnh noitemsep để không bị lẹm dòng cuối)
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-0.5pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2.5pt}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5.5pt}
+}
+
+\newcommand{\resumeProjectHeading}[3]{
+  \vspace{-2.5pt}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \multicolumn{2}{@{}l}{\small #3} \\
+    \end{tabular*}\vspace{-5.5pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}, noitemsep, topsep=1pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-2pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, label=\textbullet, noitemsep, topsep=1.5pt, parsep=0pt, partopsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-2.5pt}}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: HEADER -> EDUCATION -> HONORS & AWARDS -> WORK EXPERIENCE
+% ==============================================================================
+
+\begin{center}
+    {\Huge \textbf{PHAM GIA PHONG}} \\ \vspace{2.5pt}
+    \small 100 Nguyen Huy Tuong, Thanh Xuan, Hanoi, Vietnam \ $|$ \ (+84) 96 195 0403 \ $|$ \ \href{mailto:phongpg2003@gmail.com}{phongpg2003@gmail.com} \\ \vspace{1.5pt}
+    \small \href{https://github.com/fong-AI}{github.com/fong-AI} \ $|$ \ \href{https://www.linkedin.com/in/phong-pham-ai-dev-121910f}{linkedin.com/in/phong-pham-ai-dev-121910f}
+\end{center}
+\vspace{-8pt}
+
+%----------- 1. EDUCATION -----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Thuy Loi University}{Hanoi, Vietnam}
+      {Bachelor of Science in Artificial Intelligence and Data Science}{October 2021 -- August 2025}
+      \resumeItemListStart
+        \resumeItem{\textbf{GPA:} 3.4 / 4.0 \ $|$ \ \textbf{Major:} Artificial Intelligence and Data Science}
+        \resumeItem{\textbf{Coursework:} Data Structures \& Algorithms, Machine Learning, Deep Learning, Natural Language Processing, Computer Vision, Software Architecture}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------- 2. HONORS & AWARDS -----------
+\section{Honors \& Awards}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {1st Prize -- Legal Chatbot Development Competition for Businesses}{July 2026}
+      {Issued by AI Guru --- National Level Competition}{Team Lead}
+      \resumeItemListStart
+        \resumeItem{Built a Vietnamese legal RAG pipeline combining Hybrid Search (Qdrant + BM25) and a Cross-Encoder Reranker to minimize hallucinations; achieved 90.74\% hit-rate and 0.75 MRR across 54 evaluation test cases.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%----------- 3. WORK EXPERIENCE -----------
+\section{Work Experience}
+  \resumeSubHeadingListStart
+
+    % VinDynamics
+    \resumeSubheading
+      {VinDynamics}{Hanoi, Vietnam}
+      {AI Engineer}{May 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{Built an OpenAI-compatible offline LLM/VLM inference server on Jetson AGX Orin (FastAPI, Transformers) for the Dyno robot at Vinpearl Safari Phu Quoc; benchmarked and served Qwen-VL (4-bit AWQ), cutting VRAM from 8.27 GiB to 4.13 GiB ($-50\%$) at 10.9 tokens/s and 2.79s latency for tour narration.}
+        \resumeItem{Engineered a real-time edge Face ID client (vd-face-client) on Jetson AGX Orin for Vin33 VIP check-in: read 1080p 30 FPS frames from a POSIX shared-memory ring (/camera\_front), chained TensorRT SCRFD, ByteTrack, Depth-Anything-V2, and QualityGate, queried the Event API via Voter best-frame accumulation, and published results to ROS2 topics.}
+        \resumeItem{Built robot event monitoring and telemetry tooling (Zenoh \& Gradio) to track hardware thermals, sensor event pipelines, and operational interaction logs.}
+      \resumeItemListEnd
+
+    % Magenest
+    \resumeSubheading
+      {Magenest}{Hanoi, Vietnam}
+      {AI Tech Lead}{August 2025 -- April 2026}
+      \resumeItemListStart
+        \resumeItem{Led technical delivery of enterprise AI solutions for client and internal products --- owning system architecture, code reviews, and CI/CD release pipelines.}
+        \resumeItem{Led development of the MMVN Multi-Agent Shopping Assistant, shipped to live production at \href{https://online.mmvietnam.com}{online.mmvietnam.com} for client MM Mega Market Vietnam.}
+        \resumeItem{Architected the Magenest AI Knowledge Hub, an enterprise RAG platform natively integrated with Odoo 13 ERP.}
+        \resumeItem{Standardized Docker-based packaging and deployment of AI microservices onto CMC Cloud Linux infrastructure.}
+      \resumeItemListEnd
+
+    % CMC ATI
+    \resumeSubheading
+      {CMC ATI \textnormal{(\href{https://cmcati.vn}{cmcati.vn})}}{Hanoi, Vietnam}
+      {AI Engineer (Full-time)}{January 2025 -- June 2025}
+      \resumeItemListStart
+        \resumeItem{Optimized and deployed text and speech models onto ARM embedded devices (Raspberry Pi 4, Orange Pi 5) for a virtual assistant deployed at the National Assembly of Vietnam.}
+        \resumeItem{Owned benchmarking of latency, memory overhead, and intent-recognition accuracy across hardware configurations.}
+      \resumeItemListEnd
+
+    % CES Global
+    \resumeSubheading
+      {CES Global \textnormal{(\href{https://cesglobal.com.vn}{cesglobal.com.vn})}}{Hanoi, Vietnam}
+      {AI Engineer (Part-time, Evenings)}{November 2024 -- June 2025}
+      \resumeItemListStart
+        \resumeItem{Built API backends for educational SaaS platforms (AIGate, CESEdu) serving 12,000+ registered users, with 75+ prompt templates routed across multi-model LLM APIs.}
+        \resumeItem{Designed automated data-collection pipelines (n8n, Python scrapers, cron jobs) producing domain evaluation datasets.}
+      \resumeItemListEnd
+
+    % Across Lab
+    \resumeSubheading
+      {Across Lab \textnormal{(\href{https://across-lab.org}{across-lab.org})}}{Hanoi, Vietnam}
+      {Computer Modeling and Simulation Researcher}{October 2023 -- September 2024}
+      \resumeItemListStart
+        \resumeItem{Developed agent-based spatial simulation models (Gama/GAML, QGIS, Unity 3D) modeling population behavior for academic research.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+% ==============================================================================
+% PAGE 2: KEY TECHNICAL PROJECTS -> TECHNICAL SKILLS -> CERTIFICATIONS
+% ==============================================================================
+\newpage
+
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{PHAM GIA PHONG} & \textit{\small Curriculum Vitae --- Page 2 of 2} \\
+\end{tabular*}
+\vspace{-8pt}
+\rule{\textwidth}{1.5pt}
+\vspace{-6pt}
+
+%----------- 4. KEY TECHNICAL PROJECTS -----------
+\section{Key Technical Projects}
+  \resumeSubHeadingListStart
+
+    % Project 1: Dyno Robot (VinDynamics)
+    \resumeProjectHeading
+      {Dyno Robot -- Offline VLM Inference Server \& Edge Face ID Client}{VinDynamics}
+      {\textbf{Stack:} Python, FastAPI, Jetson AGX Orin, Qwen-VL (AWQ 4-bit), TensorRT 10, SCRFD, ByteTrack, Depth-Anything-V2, POSIX SHM, Zenoh, ROS2}
+      \resumeItemListStart
+        \resumeItem{\textbf{Offline VLM Inference Server:} Built a local OpenAI-compatible inference server on Jetson AGX Orin (FastAPI, Transformers); benchmarked Qwen-VL (4-bit AWQ), cutting VRAM from 8.27 GiB to 4.13 GiB ($-50\%$) while sustaining 10.9 tokens/s throughput at 2.79s latency; processed JSON sensory events to generate Vietnamese tour narration dispatched over Zenoh.}
+        \resumeItem{\textbf{Edge Face ID Client \& Vin33 Check-in:} Engineered a multithreaded edge Face ID client streaming 1080p 30 FPS frames from a POSIX shared-memory ring (/camera\_front); chained TensorRT SCRFD, ByteTrack, Depth-Anything-V2 nearest-person gating, and QualityGate; utilized Voter best-frame accumulation to query the Vindynamics Event API and published results to ROS2 topics (/vin33/faceid\_result), achieving $\sim$300ms latency with 99\%+ verification precision.}
+      \resumeItemListEnd
+
+    % Project 2: VCS AI Vision (VinFast / VCS)
+    \resumeProjectHeading
+      {VCS AI Vision -- Automated Infrastructure Inspection}{VinFast / VCS}
+      {\textbf{Stack:} TensorRT Engines (FP16), YOLO, EfficientNetV2, OpenCV DNN, FastAPI, Docker}
+      \resumeItemListStart
+        \resumeItem{\textbf{Video Analytics Service:} Built a FastAPI service analyzing CCTV video feeds to inspect EV charging signage, parking slots, fire doors, and signal lights across VinFast basements.}
+        \resumeItem{\textbf{High-Throughput TensorRT Pipeline:} Deployed 3 TensorRT FP16 engines (YOLO detector $\rightarrow$ light detector $\rightarrow$ EfficientNetV2 classifier) with letterbox preprocessing, OpenCV DNN NMS, and multi-frame voting logic.}
+      \resumeItemListEnd
+
+    % Project 3: MMVN Multi-Agent Shopping Assistant (Magenest / Client: MMVN)
+    \resumeProjectHeading
+      {MMVN Multi-Agent Shopping Assistant}{Magenest \ $|$ \ Live: \href{https://online.mmvietnam.com/}{online.mmvietnam.com}}
+      {\textbf{Client:} MM Mega Market Vietnam \ $|$ \ \textbf{Stack:} Google GenAI SDK (ADK), LlamaIndex, A2A Protocol, Redis, Docker}
+      \resumeItemListStart
+        \resumeItem{\textbf{Multi-Agent Orchestration \& Tool Use:} Built the mmvn\_b2c\_agent system via Google GenAI SDK (ADK) and A2A protocol, breaking down complex shopping flows into catalog search, cart, and checkout sub-agents using JSON Schema tool-calling; achieved 95\% routing and tool-call accuracy.}
+        \resumeItem{\textbf{Cost \& Latency Optimization:} Integrated LlamaIndex RAG with Gemini static prompt context caching; reduced end-to-end latency from 15.7s to 7.3s ($>$50\% faster), lowered token costs by 10\%, and maintained 91\% faithfulness on promotion and policy queries.}
+      \resumeItemListEnd
+
+    % Project 4: AI Knowledge Hub (Magenest)
+    \resumeProjectHeading
+      {AI Knowledge Hub -- Enterprise RAG \& ERP Integration}{Magenest}
+      {\textbf{Stack:} FastAPI, Qdrant Vector DB, PostgreSQL (pgvector), React, Odoo 13 ERP, Claude MCP Server}
+      \resumeItemListStart
+        \resumeItem{\textbf{Enterprise RAG \& ERP Integration:} Developed an internal RAG platform indexing 300+ project repositories; connected FastAPI directly to Odoo 13 ERP with dual Qdrant and pgvector storage, achieving a 91\% retrieval hit rate.}
+        \resumeItem{\textbf{MCP Tooling \& Semantic Routing:} Implemented a Model Context Protocol (MCP) server for direct knowledge search inside Claude Desktop; added a Semantic Router to dispatch technical vs. business queries with sub-second response times.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------- 5. TECHNICAL SKILLS -----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}, noitemsep, topsep=1pt]
+    \small{\item{
+      \textbf{Robotics \& Edge AI:} ROS2 (Humble), Jetson AGX Orin, Zenoh Gateway, POSIX Shared Memory, Embedded Linux, Raspberry Pi \\
+      \textbf{Computer Vision:} TensorRT 10 (FP16 Engines), YOLOv8, SCRFD, ByteTrack, Depth-Anything-V2, OpenCV, InsightFace \\
+      \textbf{LLM \& Multi-Agent:} Google GenAI SDK (ADK), LlamaIndex, LangChain, MCP (Model Context Protocol), A2A Protocol, Context Caching \\
+      \textbf{RAG \& Databases:} Qdrant Vector DB, PostgreSQL (pgvector), Hybrid Search (BM25 + Dense Vectors), Semantic Routing, Odoo 13 ERP \\
+      \textbf{Languages \& Core:} Python, C++, C\#, SQL, JavaScript, PHP \ $|$ \ PyTorch, Hugging Face, ONNX Runtime, 4-bit Quantization \\
+      \textbf{DevOps \& Cloud:} Docker \& Docker Compose, Linux (Ubuntu), Git, CMC Cloud, AWS, Google Cloud
+    }}
+  \end{itemize}
+
+%----------- 6. CERTIFICATIONS -----------
+\section{Certifications}
+  \resumeItemListStart
+    \resumeItem{Generative AI with LLMs --- AWS $\times$ DeepLearning.AI}
+    \resumeItem{Introduction to Generative AI \ $|$ \ Generative AI for Developers --- DeepLearning.AI}
+    \resumeItem{Introduction to Machine Learning \ $|$ \ Deep Learning --- DeepLearning.AI}
+  \resumeItemListEnd
+
+\end{document}

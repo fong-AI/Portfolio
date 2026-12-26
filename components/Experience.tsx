@@ -1,57 +1,78 @@
-import { experiences } from "@/data/experience"
+"use client"
+
+import { ArrowUpRight } from "lucide-react"
+import { useLanguage } from "@/context/LanguageContext"
+import { translations } from "@/data/translations"
 
 export default function Experience() {
+  const { lang } = useLanguage()
+  const t = translations[lang]
+
   return (
-    <section id="experience" className="py-20 px-6 max-w-6xl mx-auto">
-      <div className="mb-10">
-        <h2 className="text-2xl font-bold text-white">Work Experience</h2>
-        <p className="text-zinc-500 mt-1 text-sm">Where I&apos;ve worked and what I&apos;ve built</p>
-      </div>
+    <section id="experience" className="relative scroll-mt-20 border-b border-[rgba(244,245,247,0.08)] py-16 md:py-24">
+      <div className="mx-auto max-w-[1440px] px-6 md:px-10">
+        
+        {/* Section Header */}
+        <div className="mb-12 max-w-[720px]">
+          <p className="label-mono mb-2 text-[#7E8695] uppercase tracking-[0.14em]">
+            {t.experience.kicker}
+          </p>
+          <h2 className="text-[clamp(1.8rem,1.4rem+1.6vw,2.6rem)] font-semibold tracking-[-0.02em] text-[#F4F5F7]">
+            {t.experience.title}
+          </h2>
+          <p className="mt-3 text-[15px] text-[#AEB4BD] leading-relaxed">
+            {t.experience.subtitle}
+          </p>
+        </div>
 
-      <div className="relative">
-        {/* Timeline line */}
-        <div className="absolute left-0 top-2 bottom-2 w-px bg-white/8 ml-[7px] hidden md:block" />
+        {/* Timeline List */}
+        <div className="divide-y divide-[rgba(244,245,247,0.08)] border-y border-[rgba(244,245,247,0.08)]">
+          {t.experience.items.map((exp, index) => {
+            const numStr = String(index + 1).padStart(2, "0")
 
-        <div className="flex flex-col gap-8">
-          {experiences.map((exp, index) => (
-            <div key={index} className="md:pl-10 relative group">
-              {/* Timeline dot */}
-              <div className="absolute left-0 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-violet-500 bg-zinc-950 hidden md:block group-hover:bg-violet-500 transition-colors" />
+            return (
+              <div key={index} className="grid gap-6 py-8 md:grid-cols-12 md:gap-10">
+                {/* Meta column */}
+                <div className="md:col-span-4 space-y-2">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono text-xs text-[#7E8695]">{numStr}</span>
+                    <span className="font-mono text-xs text-[#AEB4BD] tabular-nums">
+                      {exp.period}
+                    </span>
+                  </div>
 
-              <div className="p-6 rounded-xl border border-white/8 bg-zinc-900/40 hover:border-white/15 hover:bg-zinc-900/60 transition-all">
-                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-4">
-                  <div>
-                    <h3 className="font-semibold text-white">{exp.role}</h3>
-                    {exp.companyUrl ? (
-                      <a
-                        href={exp.companyUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-sm text-violet-400 hover:text-violet-300 transition-colors"
-                      >
-                        {exp.company} ↗
-                      </a>
-                    ) : (
-                      <span className="text-sm text-violet-400">{exp.company}</span>
+                  <h3 className="text-lg font-semibold tracking-tight text-[#F4F5F7]">
+                    {exp.role}
+                  </h3>
+
+                  <div className="flex items-center gap-2 text-sm text-[#7E8695]">
+                    <span className="text-[#C6CAD2] font-medium">{exp.company}</span>
+                    {exp.isCurrent && (
+                      <span className="label-mono border border-emerald-800/50 bg-emerald-950/40 px-2 py-0.5 text-[10px] text-emerald-400">
+                        {t.experience.current}
+                      </span>
                     )}
                   </div>
-                  <span className="text-xs text-zinc-500 font-mono whitespace-nowrap pt-0.5">
-                    {exp.period}
-                  </span>
                 </div>
 
-                <ul className="flex flex-col gap-2">
-                  {exp.bullets.map((bullet, i) => (
-                    <li key={i} className="flex gap-2.5 text-sm text-zinc-400 leading-relaxed">
-                      <span className="text-violet-500 mt-1.5 shrink-0">▸</span>
-                      {bullet}
-                    </li>
-                  ))}
-                </ul>
+                {/* Accomplishments column */}
+                <div className="md:col-span-8">
+                  <ul className="space-y-3 text-[14px] leading-relaxed text-[#C6CAD2]">
+                    {exp.bullets.map((bullet, bIdx) => (
+                      <li key={bIdx} className="flex items-start gap-3">
+                        <span className="font-mono text-[10px] text-[#7E8695] mt-1 shrink-0">
+                          —
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
+
       </div>
     </section>
   )

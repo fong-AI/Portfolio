@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phạm Gia Phong — CV Tiếng Việt (Chuẩn Harvard)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0mm;
+    }
+    :root {
+      --font-serif: "Merriweather", "Times New Roman", Times, Georgia, serif;
+      --font-sans: "Open Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      --ink: #000000;
+      --muted: #222222;
+      --soft: #333333;
+      --accent: #000000;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-serif);
+      color: var(--ink);
+      background: #e9edf2;
+      line-height: 1.40;
+      font-size: 9.3pt;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* ============ TOOLBAR (ẩn khi in) ============ */
+    .toolbar {
+      position: sticky; top: 0; z-index: 100;
+      background: #0f172a; color: #fff;
+      padding: 10px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      font-family: var(--font-sans); font-size: 13.5px;
+    }
+    .toolbar-title { font-weight: 600; display: flex; align-items: center; gap: 12px; }
+    .toolbar-badge {
+      background: var(--accent); color: #fff;
+      font-size: 11px; padding: 3px 10px; border-radius: 999px;
+      text-transform: uppercase; letter-spacing: 0.6px; font-weight: 600;
+    }
+    .btn-download {
+      background: #16a34a; color: #fff !important; text-decoration: none !important;
+      padding: 7px 18px; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 13px; display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-download:hover { background: #15803d; box-shadow: 0 2px 8px rgba(22,163,74,0.4); }
+    .btn-print {
+      background: #2563eb; color: #fff; border: none;
+      padding: 7px 18px; border-radius: 6px; cursor: pointer;
+      font-weight: 600; font-size: 13px; transition: all 0.2s;
+    }
+    .btn-print:hover { background: #1d4ed8; box-shadow: 0 2px 8px rgba(37,99,235,0.4); }
+    /* ============ PAGE LAYOUT ============ */
+    .cv-wrapper {
+      display: flex; flex-direction: column; align-items: center;
+      padding: 24px 0 50px; gap: 28px;
+    }
+    .sheet {
+      width: 210mm; min-height: 297mm;
+      background: #fff;
+      padding: 13mm 17mm 12mm;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.10);
+      position: relative;
+      display: flex; flex-direction: column;
+    }
+    .page-footer-note {
+      position: absolute; bottom: 6mm; left: 17mm; right: 17mm;
+      display: flex; justify-content: space-between;
+      font-family: var(--font-sans); font-size: 7.8pt; color: var(--soft);
+      border-top: 1px solid #e2e8f0; padding-top: 4px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    /* ============ HEADER (trang 1) ============ */
+    header.cv-header {
+      text-align: center;
+      margin-bottom: 11px; padding-bottom: 7px;
+      border-bottom: 2px solid var(--ink);
+    }
+    h1.name {
+      font-family: var(--font-serif);
+      font-size: 22pt; font-weight: 700;
+      letter-spacing: 2.2px; text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .contact-line {
+      font-size: 8.8pt; color: var(--muted);
+      font-family: var(--font-sans); line-height: 1.5;
+    }
+    .contact-sep { margin: 0 7px; color: #a0aec0; }
+    /* ============ RUNNING HEADER (trang 2) ============ */
+    .page2-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 2px solid var(--ink); padding-bottom: 4px; margin-bottom: 9px;
+      font-family: var(--font-sans); font-size: 8.8pt; color: var(--muted);
+    }
+    .page2-header strong {
+      color: var(--accent); font-size: 9.8pt;
+      letter-spacing: 1.2px; text-transform: uppercase;
+    }
+    /* ============ SECTIONS ============ */
+    section { margin-bottom: 10px; }
+    h2.section-title {
+      font-family: var(--font-serif);
+      font-size: 10.3pt; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 1px;
+      color: var(--accent);
+      border-bottom: 1.5px solid var(--accent);
+      padding-bottom: 2px; margin-bottom: 5px;
+    }
+    .section-hint {
+      font-family: var(--font-sans); font-size: 8.1pt;
+      color: var(--soft); font-style: italic;
+      margin: -2px 0 5px;
+    }
+    /* ============ ENTRIES ============ */
+    .entry { margin-bottom: 7px; }
+    .entry:last-child { margin-bottom: 0; }
+    .entry-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 9.8pt;
+    }
+    .org-name { font-weight: 700; color: var(--ink); }
+    .org-link { font-size: 8.2pt; font-weight: 400; margin-left: 5px; }
+    .entry-location { font-weight: 400; color: var(--muted); font-size: 8.8pt; text-align: right; }
+    .entry-sub {
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-size: 9.1pt; color: var(--muted); margin-bottom: 2px;
+    }
+    .entry-role { font-style: italic; font-weight: 600; }
+    .entry-date { font-style: italic; text-align: right; font-size: 8.8pt; color: var(--muted); }
+    .stack {
+      font-family: var(--font-sans);
+      font-size: 8.3pt; color: var(--muted);
+      margin: 1px 0 3px;
+    }
+    .stack b { color: var(--ink); }
+    /* ============ BULLETS ============ */
+    ul.bullets { margin: 0; padding-left: 15px; list-style-type: disc; }
+    ul.bullets li {
+      font-size: 9.0pt; line-height: 1.38;
+      margin-bottom: 2px;
+      color: #1a202c;
+    }
+    ul.bullets li:last-child { margin-bottom: 0; }
+    ul.bullets li b { color: var(--ink); }
+    /* ============ SKILLS ============ */
+    .skills-block { font-size: 8.9pt; line-height: 1.46; }
+    .skill-row { margin-bottom: 2.5px; }
+    .skill-row strong {
+      font-weight: 700; color: var(--ink);
+      display: inline-block; min-width: 165px;
+    }
+    /* ============ PRINT ============ */
+    @media print {
+      :root {
+        --ink: #000000 !important;
+        --muted: #000000 !important;
+        --soft: #000000 !important;
+        --accent: #000000 !important;
+      }
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        color: #000000 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      h1, h2, h3, p, span, li, a, b, strong, div {
+        color: #000000 !important;
+      }
+      a {
+        text-decoration: none !important;
+      }
+      .toolbar { display: none !important; }
+      .cv-wrapper {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+      }
+      .sheet {
+        width: 100% !important;
+        max-width: 210mm !important;
+        min-height: 0 !important;
+        height: auto !important;
+        box-sizing: border-box !important;
+        margin: 0 auto !important;
+        padding: 8mm 14mm 6mm !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        overflow: visible !important;
+        box-shadow: none !important;
+        border: none !important;
+        position: relative !important;
+      }
+      .sheet:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      .page-footer-note { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP TOOLBAR -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>Phạm Gia Phong — CV Tiếng Việt</span>
+      <span class="toolbar-badge">Định dạng Harvard Chuẩn 2 Trang</span>
+    </div>
+    <div style="display: flex; gap: 10px; align-items: center;">
+      <a href="/CV_PhamGiaPhong_VI.pdf" download="CV_PhamGiaPhong_VI.pdf" class="btn-download">
+        ⬇ Tải PDF chuẩn ATS (Khuyên dùng)
+      </a>
+      <button class="btn-print" onclick="window.print()">🖨 In (Ctrl + P)</button>
+    </div>
+  </div>
+
+  <div class="cv-wrapper">
+
+    <!-- =======================================================================
+         TRANG 1: THÔNG TIN CÁ NHÂN -> HỌC VẤN -> GIẢI THƯỞNG -> KINH NGHIỆM
+         ======================================================================= -->
+    <div class="sheet" id="page-1">
+
+      <!-- THÔNG TIN CÁ NHÂN -->
+      <header class="cv-header">
+        <h1 class="name">Phạm Gia Phong</h1>
+        <div class="contact-line">
+          100 Nguyễn Huy Tưởng, Thanh Xuân, Hà Nội, Việt Nam
+          <span class="contact-sep">|</span> (+84) 96 195 0403
+          <span class="contact-sep">|</span> <a href="mailto:phongpg2003@gmail.com">phongpg2003@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <a href="https://github.com/fong-AI" target="_blank">github.com/fong-AI</a>
+          <span class="contact-sep">|</span>
+          <a href="https://www.linkedin.com/in/phong-pham-ai-dev-121910f" target="_blank">linkedin.com/in/phong-pham-ai-dev-121910f</a>
+        </div>
+      </header>
+
+      <!-- 1. HỌC VẤN -->
+      <section>
+        <h2 class="section-title">Học vấn</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Trường Đại học Thủy lợi</span>
+            <span class="entry-location">Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Cử nhân Trí tuệ Nhân tạo và Khoa học Dữ liệu</span>
+            <span class="entry-date">Tháng 10/2021 &ndash; Tháng 8/2025</span>
+          </div>
+          <ul class="bullets">
+            <li><b>GPA:</b> 3.4 / 4.0 &nbsp;|&nbsp; Chuyên ngành: Trí tuệ Nhân tạo và Khoa học Dữ liệu</li>
+            <li><b>Môn học tiêu biểu:</b> Cấu trúc dữ liệu &amp; Giải thuật, Học máy, Học sâu, Xử lý ngôn ngữ tự nhiên, Thị giác máy tính, Kiến trúc phần mềm</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 2. GIẢI THƯỞNG & DANH HIỆU -->
+      <section>
+        <h2 class="section-title">Giải thưởng &amp; Danh hiệu</h2>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Giải Nhất &ndash; Cuộc thi Phát triển Chatbot Pháp lý cho Doanh nghiệp</span>
+            <span class="entry-location">Tháng 7/2026</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Đơn vị tổ chức: AI Guru &mdash; Quy mô Toàn quốc</span>
+            <span class="entry-date">Trưởng nhóm (Team Lead)</span>
+          </div>
+          <ul class="bullets">
+            <li>Xây dựng pipeline RAG tra cứu luật: kết hợp Hybrid Search (Qdrant vector + BM25) với mô hình Vietnamese Reranker để giảm hallucination; đạt hit-rate 90.74% và 0.75 MRR trên bộ 54 kịch bản testcase thực tế.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3. KINH NGHIỆM LÀM VIỆC -->
+      <section>
+        <h2 class="section-title">Kinh nghiệm làm việc</h2>
+
+        <!-- VinDynamics -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">VinDynamics</span>
+            <span class="entry-location">Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Kỹ sư AI (AI Engineer)</span>
+            <span class="entry-date">Tháng 5/2026 &ndash; Hiện tại</span>
+          </div>
+          <ul class="bullets">
+            <li>Dựng inference server offline (chuẩn OpenAI API) trên Jetson AGX Orin bằng FastAPI cho robot Dyno tại Safari Phú Quốc; tối ưu mô hình Qwen-VL qua lượng tử hóa 4-bit AWQ, giảm 50% VRAM (8.27 GiB xuống 4.13 GiB), đạt tốc độ 10.9 tokens/s (latency 2.79s) để sinh lời thoại thuyết minh tour.</li>
+            <li>Phát triển ứng dụng Edge Face ID (vd-face-client) trên Jetson AGX Orin check-in sự kiện Vin33: đọc frame 1080p 30 FPS qua POSIX shared memory (/camera_front), xử lý qua TensorRT SCRFD, ByteTrack, Depth-Anything-V2 và QualityGate; chọn frame tối ưu gửi Event API và đẩy kết quả sang ROS2 topic (/vin33/faceid_result) với độ trễ ~300ms.</li>
+            <li>Xây dựng công cụ telemetry và giám sát robot qua Zenoh &amp; Gradio: theo dõi tài nguyên phần cứng (nhiệt độ, RAM), giả lập sự kiện kiểm thử và ghi log tương tác.</li>
+          </ul>
+        </div>
+
+        <!-- Magenest -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Magenest</span>
+            <span class="entry-location">Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Trưởng nhóm Kỹ thuật AI (AI Tech Lead)</span>
+            <span class="entry-date">Tháng 8/2025 &ndash; Tháng 4/2026</span>
+          </div>
+          <ul class="bullets">
+            <li>Phụ trách kỹ thuật các dự án AI: thiết kế backend microservices (FastAPI, Docker, Redis) kết nối hệ thống ERP với các dịch vụ LLM/Agent.</li>
+            <li>Xây dựng trợ lý mua sắm đa tác tử MMVN (chạy production tại online.mmvietnam.com) dùng Google ADK và giao thức A2A; chia nhỏ nghiệp vụ tìm kiếm, giỏ hàng, thanh toán qua tool-calling (JSON Schema), độ chính xác gọi tool đạt 95%.</li>
+            <li>Phát triển nền tảng AI Knowledge Hub: hệ thống RAG nội bộ kết nối trực tiếp dữ liệu ERP Odoo 13 với cơ sở dữ liệu vector (Qdrant và pgvector), đạt 91% hit rate trên 300+ repo dự án.</li>
+            <li>Triển khai và vận hành hệ thống microservices trên CMC Cloud (Linux, Docker); thiết lập CI/CD, viết unit test, quản lý API security và guardrails kiểm soát dữ liệu đầu ra.</li>
+          </ul>
+        </div>
+
+        <!-- CMC ATI -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">CMC ATI</span>
+            <span class="entry-location"><a href="https://cmcati.vn" target="_blank" class="org-link">cmcati.vn</a> &nbsp;|&nbsp; Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Kỹ sư AI (Toàn thời gian)</span>
+            <span class="entry-date">Tháng 1/2025 &ndash; Tháng 6/2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Tối ưu và triển khai các dịch vụ NLP/Voice lên thiết bị nhúng ARM (Raspberry Pi 4, Orange Pi 5) cho trợ lý ảo tại Văn phòng Quốc hội.</li>
+            <li>Đo kiểm và tối ưu mô hình (ONNX Runtime): giảm RAM sử dụng, đánh giá độ trễ xử lý và độ chính xác nhận diện ý định (intent recognition) trên các dòng chip khác nhau.</li>
+          </ul>
+        </div>
+
+        <!-- CES Global -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">CES Global</span>
+            <span class="entry-location"><a href="https://cesglobal.com.vn" target="_blank" class="org-link">cesglobal.com.vn</a> &nbsp;|&nbsp; Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Kỹ sư AI (Bán thời gian buổi tối)</span>
+            <span class="entry-date">Tháng 11/2024 &ndash; Tháng 6/2025</span>
+          </div>
+          <ul class="bullets">
+            <li>Phát triển backend API cho các nền tảng edtech SaaS (AIGate, CESEdu) phục vụ hơn 12.000 người dùng, tích hợp và quản lý hơn 75 prompt template gọi các API LLM.</li>
+            <li>Tự động hóa pipeline thu thập và làm sạch dữ liệu (dùng Python scrapers, n8n, cron jobs) để phục vụ đánh giá và fine-tune mô hình.</li>
+          </ul>
+        </div>
+
+        <!-- Across Lab -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Across Lab</span>
+            <span class="entry-location"><a href="https://across-lab.org" target="_blank" class="org-link">across-lab.org</a> &nbsp;|&nbsp; Hà Nội, Việt Nam</span>
+          </div>
+          <div class="entry-sub">
+            <span class="entry-role">Nghiên cứu viên Mô hình hóa và Mô phỏng</span>
+            <span class="entry-date">Tháng 10/2023 &ndash; Tháng 9/2024</span>
+          </div>
+          <ul class="bullets">
+            <li>Xây dựng mô hình mô phỏng không gian đa tác tử (Agent-based modeling) bằng Gama/GAML, QGIS và Unity 3D phục vụ nghiên cứu mô phỏng hành vi đám đông.</li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="page-footer-note">
+        <span>Phạm Gia Phong &mdash; Sơ yếu lý lịch (Curriculum Vitae)</span>
+        <span>Trang 1 / 2</span>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         TRANG 2: DỰ ÁN KỸ THUẬT TIÊU BIỂU -> KỸ NĂNG CHUYÊN MÔN -> CHỨNG CHỈ
+         ======================================================================= -->
+    <div class="sheet" id="page-2">
+
+      <div class="page2-header">
+        <strong>Phạm Gia Phong</strong>
+        <span>Sơ yếu lý lịch (Curriculum Vitae) &mdash; Trang 2 / 2</span>
+      </div>
+
+      <!-- 4. DỰ ÁN KỸ THUẬT TIÊU BIỂU -->
+      <section>
+        <h2 class="section-title">Dự án Kỹ thuật Tiêu biểu</h2>
+
+        <!-- Dự án 1: MMVN Multi-Agent Shopping Assistant -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Trợ lý Mua sắm Đa Tác tử MMVN (Multi-Agent Shopping Assistant)</span>
+            <span class="entry-location">Magenest &nbsp;|&nbsp; Trực tuyến: <a href="https://online.mmvietnam.com/" target="_blank">online.mmvietnam.com</a></span>
+          </div>
+          <div class="stack"><b>Khách hàng:</b> MM Mega Market Việt Nam &nbsp;|&nbsp; <b>Công nghệ:</b> Google GenAI SDK (ADK), LlamaIndex, Giao thức A2A, Redis, Docker, FastAPI</div>
+          <ul class="bullets">
+            <li><b>Hệ thống Multi-Agent &amp; Tool Calling:</b> Thiết kế kiến trúc đa agent bằng Google GenAI SDK (ADK) và giao thức A2A; tách nhỏ nghiệp vụ thành các sub-agent (tìm kiếm sản phẩm, quản lý giỏ hàng, thanh toán) gọi function qua JSON Schema; đạt 95% độ chính xác điều hướng agent và gọi tool.</li>
+            <li><b>Tối ưu Chi phí &amp; Độ trễ:</b> Tích hợp LlamaIndex RAG với Gemini Context Caching để lưu ngữ cảnh tĩnh; giảm response time từ 15.7s xuống 7.3s (nhanh hơn 50%), tiết kiệm 10% chi phí token API và đạt 91% độ chính xác thông tin chính sách/khuyến mãi (giảm thiểu hallucination).</li>
+          </ul>
+        </div>
+
+        <!-- Dự án 2: AI Knowledge Hub -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">AI Knowledge Hub &mdash; Nền tảng RAG Doanh nghiệp &amp; Tích hợp ERP</span>
+            <span class="entry-location">Magenest</span>
+          </div>
+          <div class="stack"><b>Công nghệ:</b> FastAPI, Qdrant Vector DB, PostgreSQL (pgvector), React, Odoo 13 ERP, Claude MCP Server, Docker</div>
+          <ul class="bullets">
+            <li><b>Hệ thống RAG Doanh nghiệp &amp; ERP:</b> Xây dựng dịch vụ RAG lập chỉ mục 300+ repo dự án và tài liệu nội bộ; kết nối backend FastAPI trực tiếp với Odoo 13 ERP, lưu trữ vector kết hợp trên Qdrant và pgvector, đạt 91% retrieval hit rate.</li>
+            <li><b>MCP Server &amp; Semantic Routing:</b> Phát triển MCP server cho phép tra cứu kiến thức trực tiếp từ Claude Desktop; tích hợp Semantic Router phân luồng câu hỏi kỹ thuật và câu hỏi nghiệp vụ ERP với tốc độ phản hồi vector dưới 1 giây.</li>
+          </ul>
+        </div>
+
+        <!-- Dự án 3: Robot Dyno -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">Dyno Robot &mdash; Server Suy luận VLM Ngoại tuyến &amp; Edge Face ID Client</span>
+            <span class="entry-location">VinDynamics</span>
+          </div>
+          <div class="stack"><b>Công nghệ:</b> Python, FastAPI, Jetson AGX Orin, Qwen-VL (AWQ 4-bit), TensorRT 10, SCRFD, ByteTrack, Depth-Anything-V2, POSIX SHM, Zenoh, ROS2</div>
+          <ul class="bullets">
+            <li><b>Offline VLM Inference Server:</b> Dựng server suy luận cục bộ chuẩn OpenAI API trên Jetson AGX Orin bằng FastAPI; lượng tử hóa mô hình Qwen-VL (4-bit AWQ) giúp giảm VRAM từ 8.27 GiB xuống 4.13 GiB (tiết kiệm 50%), duy trì tốc độ 10.9 tokens/s và độ trễ 2.79s; xử lý dữ liệu sự kiện JSON sinh lời thoại thuyết minh tiếng Việt và truyền qua Zenoh.</li>
+            <li><b>Edge Face ID Client &amp; Check-in Vin33:</b> Xây dựng client nhận diện khuôn mặt đa luồng đọc camera 1080p 30 FPS từ shared memory POSIX (/camera_front); kết hợp TensorRT SCRFD, ByteTrack, Depth-Anything-V2 lọc người gần nhất và QualityGate; cơ chế Voter tích lũy frame tốt nhất gửi đối chiếu với Event API và đẩy kết quả sang ROS2 topic (/vin33/faceid_result) với độ trễ ~300ms và độ chính xác trên 99%.</li>
+          </ul>
+        </div>
+
+        <!-- Dự án 4: VCS AI Vision -->
+        <div class="entry">
+          <div class="entry-header">
+            <span class="org-name">VCS AI Vision &mdash; Giám sát Hạ tầng Tự động</span>
+            <span class="entry-location">VinFast / VCS</span>
+          </div>
+          <div class="stack"><b>Công nghệ:</b> TensorRT Engines (FP16), YOLO, EfficientNetV2, OpenCV DNN, FastAPI, Docker</div>
+          <ul class="bullets">
+            <li><b>Dịch vụ Phân tích Video:</b> Xây dựng backend FastAPI phân tích video tự động từ camera tầng hầm VinFast để kiểm tra biển báo trạm sạc, lối thoát hiểm, vị trí đỗ xe, cửa chống cháy và đèn tín hiệu.</li>
+            <li><b>Pipeline TensorRT Hiệu năng cao:</b> Chạy chuỗi 3 engine TensorRT FP16 (YOLO phát hiện biển hiệu &rarr; phát hiện đèn &rarr; EfficientNetV2 phân loại trạng thái bật/tắt); áp dụng custom letterbox tiền xử lý, OpenCV DNN NMS và thuật toán voting chọn kết quả ổn định giữa các frame.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 5. KỸ NĂNG CHUYÊN MÔN -->
+      <section>
+        <h2 class="section-title">Kỹ năng Chuyên môn</h2>
+        <div class="skills-block">
+          <div class="skill-row"><strong>LLM &amp; Multi-Agent:</strong> Google GenAI SDK (ADK), Agent-to-Agent (A2A), Function Calling / Tool Use, Planning, LangChain, LlamaIndex, MCP (Model Context Protocol), Context Caching</div>
+          <div class="skill-row"><strong>Backend &amp; Microservices:</strong> Python, C++, FastAPI, RESTful APIs, gRPC, WebSockets, Docker &amp; Docker Compose, Microservices, Async Event-Driven</div>
+          <div class="skill-row"><strong>RAG &amp; Vector Databases:</strong> Qdrant, PostgreSQL (pgvector), Hybrid Search (BM25 + Dense Vectors), Semantic Routing, Cross-encoder Reranker, Odoo 13 ERP</div>
+          <div class="skill-row"><strong>AI Optimization &amp; Safety:</strong> Guardrails, Hallucination Mitigation, Tối ưu hóa Latency &amp; Token Cost, Model Monitoring &amp; Telemetry</div>
+          <div class="skill-row"><strong>Edge AI &amp; Computer Vision:</strong> TensorRT 10 (FP16), Lượng tử hóa 4-bit (AWQ), ROS2 (Humble), Jetson AGX Orin, YOLOv8, SCRFD, ByteTrack, OpenCV</div>
+          <div class="skill-row"><strong>Hạ tầng &amp; Ngôn ngữ khác:</strong> Linux (Ubuntu), Git, CMC Cloud, AWS, Google Cloud, SQL, C#, JavaScript, Tiếng Anh chuyên ngành</div>
+        </div>
+      </section>
+
+      <!-- 6. CHỨNG CHỈ CHUYÊN MÔN -->
+      <section>
+        <h2 class="section-title">Chứng chỉ Chuyên môn</h2>
+        <ul class="bullets">
+          <li><b>Generative AI with LLMs</b> &mdash; AWS &times; DeepLearning.AI</li>
+          <li><b>Introduction to Generative AI</b> &nbsp;|&nbsp; <b>Generative AI for Developers</b> &mdash; DeepLearning.AI</li>
+          <li><b>Introduction to Machine Learning</b> &nbsp;|&nbsp; <b>Deep Learning</b> &mdash; DeepLearning.AI</li>
+        </ul>
+      </section>
+
+      <div class="page-footer-note">
+        <span>Phạm Gia Phong &mdash; Sơ yếu lý lịch (Curriculum Vitae)</span>
+        <span>Trang 2 / 2</span>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>

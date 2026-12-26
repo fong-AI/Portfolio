@@ -6,33 +6,34 @@ export interface SkillGroup {
 
 export const skillGroups: SkillGroup[] = [
   {
-    name: "AI & LLM",
+    name: "LLM & Agentic Systems",
     color: "violet",
-    skills: ["LangChain", "Google ADK", "RAG", "Qdrant", "LlamaIndex", "MCP Server", "A2A Protocol", "OpenAI API", "Gemini", "Claude API", "ONNX Runtime", "Hugging Face"],
+    skills: ["RAG", "LlamaIndex", "Google ADK", "MCP Server", "A2A Protocol", "Multi-Agent Architectures", "Prompt Engineering"],
   },
   {
-    name: "Python Ecosystem",
+    name: "AI / ML & Computer Vision",
     color: "blue",
-    skills: ["Python", "FastAPI", "Flask", "Pandas", "NumPy", "TensorFlow", "PyTorch", "Scikit-learn"],
+    skills: ["PyTorch", "TensorFlow", "Hugging Face", "Computer Vision", "Facial Recognition", "Fine-tuning VLMs/LLMs", "NLP", "Knowledge Graph"],
+  },
+  {
+    name: "Edge AI & Robotics",
+    color: "cyan",
+    skills: ["Offline AI Pipelines", "Perception & Control", "Embedded Systems (RPi, Orange Pi)", "ONNX Runtime", "Edge VLMs"],
+  },
+  {
+    name: "Programming Languages",
+    color: "emerald",
+    skills: ["Python", "C++", "C#", "SQL", "TypeScript", "JavaScript"],
   },
   {
     name: "Backend & Database",
-    color: "emerald",
-    skills: ["PostgreSQL", "MySQL", "MongoDB", "Redis", "Docker", "REST API", "WebSocket", "Odoo"],
-  },
-  {
-    name: "Frontend",
     color: "orange",
-    skills: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"],
+    skills: ["FastAPI", "Flask", "PostgreSQL", "MongoDB", "Qdrant", "Redis", "REST APIs", "WebSocket", "Odoo ERP"],
   },
   {
-    name: "Automation & Tools",
+    name: "Deployment, Cloud & Automation",
     color: "pink",
-    skills: ["n8n", "Make", "Web Scraping", "FFmpeg", "ElevenLabs TTS", "Google Imagen", "Leonardo AI"],
-  },
-  {
-    name: "DevOps & Cloud",
-    color: "cyan",
-    skills: ["Git", "GitHub", "GitLab", "Docker", "AWS", "Google Cloud", "CMC Cloud", "Linux"],
+    skills: ["Docker", "AWS", "Google Cloud", "CMC Cloud", "n8n", "Make", "Web Scraping", "Git"],
   },
 ]
+

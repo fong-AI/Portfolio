@@ -1,10 +1,146 @@
 @import "tailwindcss";
 
+@theme {
+  --color-ink-0: #0B0C0E;
+  --color-ink-1: #131519;
+  --color-paper-0: #F4F5F7;
+  --color-paper-1: #C6CAD2;
+  --color-paper-2: #7E8695;
+  --color-hairline: rgba(244, 245, 247, 0.08);
+  --color-hairline-strong: rgba(244, 245, 247, 0.16);
+  --color-chrome-hi: #E9EBEF;
+  --color-chrome-mid: #AEB4BD;
+  --color-chrome-lo: #6E747D;
+}
+
+:root {
+  --color-ink-0: #0B0C0E;
+  --color-ink-1: #131519;
+  --color-paper-0: #F4F5F7;
+  --color-paper-1: #C6CAD2;
+  --color-paper-2: #7E8695;
+  --color-hairline: rgba(244, 245, 247, 0.08);
+  --color-hairline-strong: rgba(244, 245, 247, 0.16);
+  --color-chrome-hi: #E9EBEF;
+  --color-chrome-mid: #AEB4BD;
+  --color-chrome-lo: #6E747D;
+}
+
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: #09090b;
-  color: #fafafa;
+  background-color: #0B0C0E;
+  color: #C6CAD2;
+  overflow-x: hidden;
+  position: relative;
 }
+
+/* Custom instrument scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0C0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2229;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2e3440;
+}
+
+/* Chrome metallic text gradient */
+.chrome-text {
+  background: linear-gradient(90deg, #6E747D 0%, #E9EBEF 50%, #6E747D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Chrome hairline rule */
+.chrome-rule {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(244, 245, 247, 0) 0%,
+    rgba(244, 245, 247, 0.16) 20%,
+    rgba(233, 235, 239, 0.4) 50%,
+    rgba(244, 245, 247, 0.16) 80%,
+    rgba(244, 245, 247, 0) 100%
+  );
+}
+
+/* Monospace technical kicker label */
+.label-mono {
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+/* High-craft editorial headline */
+.text-editorial {
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+/* Jamie McKaye Instrument 96px Grid Background */
+.bg-instrument-grid {
+  background:
+    radial-gradient(70rem 26rem at 72% 82%, rgba(233, 235, 239, 0.07), transparent 62%),
+    radial-gradient(46rem 18rem at 24% 96%, rgba(174, 180, 189, 0.05), transparent 66%),
+    repeating-linear-gradient(90deg, rgba(244, 245, 247, 0.02) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgba(244, 245, 247, 0.016) 0 1px, transparent 1px 96px),
+    #0B0C0E;
+}
+
+.mask-vignette {
+  mask-image: radial-gradient(120% 90% at 50% 42%, black 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 42%, black 55%, transparent 100%);
+}
+
+/* Panel & ticks micro-pattern */
+.panel {
+  border: 1px solid rgba(244, 245, 247, 0.08);
+  background-color: #131519;
+}
+
+.panel.ticks {
+  position: relative;
+}
+
+.panel.ticks::before,
+.panel.ticks::after {
+  content: "";
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-color: rgba(244, 245, 247, 0.25);
+  pointer-events: none;
+}
+.panel.ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.panel.ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+
+
+
+#pgp-chat-link{position:fixed;z-index:100;right:40px;bottom:32px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 20px;height:50px;border-radius:16px;background:#08090b;color:white;border:1px solid #ffffffa6;box-shadow:0 6px 20px #0009;font-size:15px;font-weight:600;transition:background .18s,color .18s}
+#pgp-chat-link:hover,#pgp-chat-link:focus-visible{background:white;color:black}
+#pgp-chat-link:focus-visible{outline:2px solid white;outline-offset:4px}
+@media(max-width:767px){#pgp-chat-link{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border-radius:15px}#pgp-chat-link span{display:none}}

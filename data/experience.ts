@@ -4,52 +4,59 @@ export interface Experience {
   companyUrl?: string
   period: string
   bullets: string[]
+  isCurrent?: boolean
 }
 
-// Thêm kinh nghiệm mới: copy 1 object và điền vào
 export const experiences: Experience[] = [
   {
-    role: "AI Engineer Lead",
+    role: "AI Engineer",
+    company: "VinDynamics",
+    period: "May 2026 – Present",
+    isCurrent: true,
+    bullets: [
+      "Built end-to-end offline AI pipeline for Dyno robot (Vinpearl Safari Phu Quoc), integrating fine-tuned edge VLMs/LLMs with perception & control modules.",
+      "Deployed real-time facial recognition system for VIP check-in at Vin33 event, achieving high verification accuracy.",
+    ],
+  },
+  {
+    role: "AI Engineer Leader",
     company: "Magenest",
-    period: "Aug 2025 – Present",
+    period: "August 2025 – April 2026",
     bullets: [
-      "Architected AI Agent solution for MMVN using Google ADK, RAG, and MCP Server — automating product inquiry, order orchestration, and A2A-based payment processing.",
-      "Integrated RAG-based chatbot into Odoo ERP for internal knowledge retrieval and automated document synthesis.",
-      "Spearheaded internal AI-assisted coding training, optimizing SDLC and boosting team productivity.",
-      "Engineered data preprocessing pipelines (DOCX, PDF, PPTX, XLSX → Markdown) for LLM input optimization; deployed via Docker on CMC Cloud.",
+      "Architected multi-agent AI system for MMVN using Google ADK, RAG, and A2A protocol to automate product inquiry, ordering, and payment.",
+      "Optimized corporate ERP systems by integrating AI into Odoo platform, featuring RAG-based chatbot for internal knowledge retrieval.",
+      "Led internal AI-assisted coding training, improving team SDLC productivity.",
+      "Deployed production systems on CMC Cloud (Docker) with automated multi-format document pipelines for LLM ingestion.",
     ],
   },
   {
-    role: "AI Engineer",
-    company: "CES Global",
-    companyUrl: "https://cesglobal.com.vn",
-    period: "Nov 2024 – Jun 2025",
-    bullets: [
-      "Developed and optimized chatbot systems (AIGate, CESEdu) and voice-enabled AI apps using LLM APIs.",
-      "Streamlined departmental workflows and data collection using n8n, Make, and web scraping.",
-      "Authored comprehensive user manuals and system guides via GitBook.",
-    ],
-  },
-  {
-    role: "AI Engineer",
+    role: "AI Engineer (Full-time)",
     company: "CMC ATI",
     companyUrl: "https://cmcati.vn",
-    period: "Jan 2025 – Jun 2025",
+    period: "January 2025 – June 2025",
     bullets: [
-      "Deployed AI models on embedded systems (Raspberry Pi, Orange Pi).",
-      "Tested and validated a virtual assistant system to support National Assembly operations.",
+      "Deployed AI models on embedded systems (Raspberry Pi, Orange Pi) and validated virtual assistant for National Assembly operations.",
       "Analyzed and documented the functionality and usage of the company's AI products.",
     ],
   },
   {
-    role: "Computer Modeling & Simulation",
+    role: "AI Engineer (Part-time, Evenings)",
+    company: "CES Global",
+    companyUrl: "https://cesglobal.com.vn",
+    period: "November 2024 – June 2025",
+    bullets: [
+      "Developed and optimized chatbot systems (AIGate, CESEdu) and voice-enabled AI apps using LLM APIs, including UI programming and personal productivity tools.",
+      "Streamlined departmental workflows and data collection using n8n, Make, and web scraping techniques.",
+    ],
+  },
+  {
+    role: "Computer Modeling and Simulation",
     company: "Across Lab",
     companyUrl: "https://across-lab.org",
-    period: "Oct 2023 – Sep 2024",
+    period: "October 2023 – September 2024",
     bullets: [
-      "Developed virtual reality game models using Gaml language and Gama platform.",
-      "Created GIS shapefiles with QGIS to build the simulation model.",
-      "Designed interactive environments with Unity connected to Gama models.",
+      "Built VR simulation models (Gama/Gaml, QGIS, Unity) for research project.",
     ],
   },
 ]
+

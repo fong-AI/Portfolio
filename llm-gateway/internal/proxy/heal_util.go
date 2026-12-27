@@ -51,7 +51,7 @@ func (p *Proxy) healRedispatch(ctx context.Context, client *http.Client, url, au
 	}
 	upReq.Header.Set("Accept", "text/event-stream, application/json")
 	upReq.Header.Set("X-Accel-Buffering", "no")
-	return client.Do(upReq)
+	return callModel(client,upReq,"")
 }
 
 // healSucceeded reports whether a healed redispatch produced a 2xx. Learning is

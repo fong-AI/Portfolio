@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"go.opentelemetry.io/otel/codes"
 	"io"
 	"net/http"
 	"strconv"
@@ -206,7 +207,7 @@ func (p *Proxy) dispatchOpenRouterFree(ctx, budget context.Context, client *http
 		req.GetBody = func() (io.ReadCloser, error) {
 			return io.NopCloser(bytes.NewReader(payload)), nil
 		}
-		resp, err := client.Do(req)
+		resp, err := callModel(client, req, model)
 		if err != nil {
 			timer.Stop()
 			cancel()
@@ -223,6 +224,11 @@ func (p *Proxy) dispatchOpenRouterFree(ctx, budget context.Context, client *http
 				if probeErr == nil && timer.Stop() && modelCtx.Err() == nil {
 					resp.Body = preserved
 					return resp, payload, nil
+				}
+				if t := current(ctx); t != nil && t.attempt != nil {
+					t.result = "stream_error"
+					t.attempt.SetStatus(codes.Error, "no usable output")
+					t.endAttempt()
 				}
 				err = probeErr
 				if err == nil {

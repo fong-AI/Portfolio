@@ -28,6 +28,11 @@ func main() {
 }
 
 func run() error {
+	stop, err := proxy.SetupTracing()
+	if err != nil {
+		return err
+	}
+	defer stop()
 	env, err := config.LoadEnv()
 	if err != nil {
 		return err

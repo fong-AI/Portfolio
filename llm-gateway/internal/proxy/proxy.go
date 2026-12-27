@@ -261,6 +261,11 @@ func (p *Proxy) peekBody(r *http.Request) (*peekInfo, error) {
 // upstreamPath maps an endpoint to the upstream URL path for a provider that
 // natively supports it.
 func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request, endpoint string) {
+	if endpoint == registry.EndpointChatCompletions && r.Header.Get("X-ChatPGP") == "1" {
+		var finish func()
+		r, finish = startChat(w, r)
+		defer finish()
+	}
 	info, err := p.peekBody(r)
 	if err != nil {
 		writeError(w, http.StatusRequestEntityTooLarge, "could not read request body", "invalid_request_error")
@@ -432,6 +437,7 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request, endpoint strin
 
 attemptLoop:
 	for attempt := 0; attempt < maxAttempts; attempt++ {
+		current(r.Context()).endAttempt()
 		// Between real rotations, back off briefly so a rate-limiting upstream
 		// isn't hammered with back-to-back retries and concurrent requests don't
 		// re-synchronize. Skipped on the first iteration (nothing failed yet).
@@ -725,6 +731,10 @@ attemptLoop:
 			cancelAttempt()
 			continue
 		}
+		if t := current(r.Context()); t != nil {
+			t.provider = upstream.ID
+			t.model = model
+		}
 		dispatch := egress.client
 		if managedFree {
 			direct := *dispatch
@@ -738,7 +748,7 @@ attemptLoop:
 		if managedFree {
 			resp, body, err = p.dispatchOpenRouterFree(r.Context(), budgetCtx, dispatch, upReq, body, freeModels, info.Stream, journal)
 		} else {
-			resp, err = dispatch.Do(upReq)
+			resp, err = callModel(dispatch, upReq, model)
 		}
 		if err != nil {
 			// Client-initiated abort (Esc) or parent deadline: the caller is gone, so
@@ -1020,6 +1030,10 @@ attemptLoop:
 			// applies (see streamResponse's usageResponses).
 			usageResponses := translateResponses && nativeThisAttempt
 			promptTokens, completionTokens, cachedTokens, streamErr := p.streamResponse(w, resp, format, translateStream, usageResponses, r.Context())
+			current(r.Context()).usage(promptTokens, completionTokens, cachedTokens)
+			if streamErr != nil {
+				current(r.Context()).fail("stream interrupted")
+			}
 			errMsg := ""
 			if streamErr != nil {
 				// The stream died after a 2xx. Distinguish WHO killed it: a client
@@ -1144,6 +1158,7 @@ attemptLoop:
 		}
 		w.WriteHeader(resp.StatusCode)
 		_, _ = w.Write(respBody)
+		current(r.Context()).usage(promptTokens, completionTokens, cachedTokens)
 		p.log(info.Model, logID, endpoint, resp.StatusCode, time.Since(start), "", promptTokens, completionTokens, cachedTokens, logURL, string(body), string(respBody), healNote, journalText())
 		return
 	}

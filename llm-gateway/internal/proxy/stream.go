@@ -398,6 +398,7 @@ func (p *Proxy) streamResponse(w http.ResponseWriter, upstream *http.Response, f
 		line, err := rr.line, rr.err
 		if len(line) > 0 {
 			if payload, isData := ssePayload(line); isData {
+				current(ctx).chunk(payload)
 				// #12: extract usage from every chunk before translation. Upstream
 				// chunks are always chat-completions format (prompt_tokens/completion_tokens),
 				// even when we later translate them to the responses shape for the client.

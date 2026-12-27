@@ -1,0 +1,25 @@
+services:
+  gateway:
+    image: ghcr.io/foxy1402/llm-gateway:latest
+    ports:
+      # Loopback only: "8080:8080" would also bind the public interface on a
+      # host deploy. The gateway belongs behind a reverse proxy anyway; change
+      # to "0.0.0.0:8080:8080" only if direct exposure is intended.
+      - "127.0.0.1:8080:8080"
+    environment:
+      GATEWAY_API_KEY: "gw-change-me"
+      DASHBOARD_PASSWORD: "change-me"
+      DASHBOARD_SECRET: "a-random-32-char-string-goes-here"
+      DB_PATH: "/data/gateway.db"
+      # GATEWAY_LISTEN: "8080"     # bare port also works (normalized to :8080)
+      # GATEWAY_LOG_LEVEL: "info"
+      # REQUEST_TIMEOUT: "60s"
+    volumes:
+      - gateway_data:/data
+    restart: unless-stopped
+    # No healthcheck: the distroless image has no shell, wget, or curl to probe
+    # with. If your platform supports raw TCP/HTTP health checks, point it at
+    # GET /healthz on port 8080 instead.
+
+volumes:
+  gateway_data:

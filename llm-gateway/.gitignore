@@ -1,0 +1,25 @@
+# Binaries
+/gateway.exe
+/gateway
+
+# Database
+gateway.db
+*.db
+*.db-shm
+*.db-wal
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Go
+*.out
+*.test
+coverage.txt
+
+# Smoke test runtime artifacts (keep the scripts/harness tracked)
+smoke/*.log
+smoke/_*

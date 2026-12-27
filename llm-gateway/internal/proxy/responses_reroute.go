@@ -75,7 +75,9 @@ func (p *Proxy) tryResponsesRerouteHeal(ctx context.Context, client *http.Client
 		return resp, reqBody, "", false
 	}
 	upReq.Header.Set("Content-Type", "application/json")
-	upReq.Header.Set("Authorization", "Bearer "+authKey)
+	if authKey != "" {
+		upReq.Header.Set("Authorization", "Bearer "+authKey)
+	}
 	upReq.Header.Set("Accept", "application/json")
 	newResp, err := client.Do(upReq)
 	if err != nil {

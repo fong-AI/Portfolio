@@ -46,7 +46,9 @@ func (p *Proxy) healRedispatch(ctx context.Context, client *http.Client, url, au
 		return nil, err
 	}
 	upReq.Header.Set("Content-Type", "application/json")
-	upReq.Header.Set("Authorization", "Bearer "+authKey)
+	if authKey != "" {
+		upReq.Header.Set("Authorization", "Bearer "+authKey)
+	}
 	upReq.Header.Set("Accept", "text/event-stream, application/json")
 	upReq.Header.Set("X-Accel-Buffering", "no")
 	return client.Do(upReq)

@@ -87,7 +87,7 @@ func TestApplyReasoningEffortNone(t *testing.T) {
 }
 
 // TestReasoningEffortHealForToolCalls reproduces the exact live failure: a
-// tool-call request with no reasoning_effort field is rejected by a
+// tool-call request with non-none reasoning_effort is rejected by a
 // reasoning-tier model. The gateway must inject reasoning_effort: "none" and
 // retry transparently, on the same account, without surfacing an error.
 func TestReasoningEffortHealForToolCalls(t *testing.T) {
@@ -98,15 +98,14 @@ func TestReasoningEffortHealForToolCalls(t *testing.T) {
 		_ = json.NewDecoder(r.Body).Decode(&b)
 		mu.Lock()
 		defer mu.Unlock()
-		if _, has := b["reasoning_effort"]; !has {
-			calls = append(calls, "no_reasoning_effort")
+		var s string
+		_ = json.Unmarshal(b["reasoning_effort"], &s)
+		calls = append(calls, "reasoning_effort="+s)
+		if s != "none" {
 			w.WriteHeader(http.StatusInternalServerError)
 			_, _ = w.Write([]byte(genericReasoningEffortWording))
 			return
 		}
-		var s string
-		_ = json.Unmarshal(b["reasoning_effort"], &s)
-		calls = append(calls, "reasoning_effort="+s)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(200)
 		_, _ = w.Write([]byte(`{"model":"gpt-5.6-sol","choices":[{"message":{"role":"assistant","content":"hi"}}]}`))
@@ -126,7 +125,7 @@ func TestReasoningEffortHealForToolCalls(t *testing.T) {
 	}
 	mu.Lock()
 	defer mu.Unlock()
-	if len(calls) != 2 || calls[0] != "no_reasoning_effort" || calls[1] != "reasoning_effort=none" {
+	if len(calls) != 2 || calls[0] != "reasoning_effort=low" || calls[1] != "reasoning_effort=none" {
 		t.Fatalf("unexpected call sequence: %v", calls)
 	}
 }
@@ -142,13 +141,13 @@ func TestReasoningEffortLearnedAvoidsSecondRoundTrip(t *testing.T) {
 		_ = json.NewDecoder(r.Body).Decode(&b)
 		mu.Lock()
 		defer mu.Unlock()
-		if _, has := b["reasoning_effort"]; !has {
-			callCounts["without"]++
+		if string(b["reasoning_effort"]) != `"none"` {
+			callCounts["nonNone"]++
 			w.WriteHeader(http.StatusInternalServerError)
 			_, _ = w.Write([]byte(genericReasoningEffortWording))
 			return
 		}
-		callCounts["with"]++
+		callCounts["none"]++
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(200)
 		_, _ = w.Write([]byte(`{"model":"gpt-5.6-sol","choices":[{"message":{"role":"assistant","content":"hi"}}]}`))
@@ -178,11 +177,11 @@ func TestReasoningEffortLearnedAvoidsSecondRoundTrip(t *testing.T) {
 
 	mu.Lock()
 	defer mu.Unlock()
-	if callCounts["without"] != 1 {
-		t.Fatalf("expected exactly 1 failing call (from the first request only), got %d", callCounts["without"])
+	if callCounts["nonNone"] != 1 {
+		t.Fatalf("expected exactly 1 failing call (from the first request only), got %d", callCounts["nonNone"])
 	}
-	if callCounts["with"] != 2 {
-		t.Fatalf("expected 2 successful calls (heal retry + proactive second request), got %d", callCounts["with"])
+	if callCounts["none"] != 2 {
+		t.Fatalf("expected 2 successful calls (heal retry + proactive second request), got %d", callCounts["none"])
 	}
 }
 
@@ -193,7 +192,7 @@ func TestReasoningEffortHealDoesNotBurnRotationBudget(t *testing.T) {
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var b map[string]json.RawMessage
 		_ = json.NewDecoder(r.Body).Decode(&b)
-		if _, has := b["reasoning_effort"]; !has {
+		if string(b["reasoning_effort"]) != `"none"` {
 			w.WriteHeader(http.StatusInternalServerError)
 			_, _ = w.Write([]byte(genericReasoningEffortWording))
 			return
@@ -221,7 +220,7 @@ func TestReasoningEffortHealDoesNotBurnRotationBudget(t *testing.T) {
 
 // TestReasoningEffortHealDoesNotFireWithoutTools: a non-tool-call request
 // hitting an unrelated 500 that happens to mention neither keyword together
-// must not trigger a spurious retry loop or field injection.
+// must not trigger a spurious retry loop.
 func TestReasoningEffortHealDoesNotFireWithoutTools(t *testing.T) {
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -237,5 +236,44 @@ func TestReasoningEffortHealDoesNotFireWithoutTools(t *testing.T) {
 	px.ServeHTTP(rec, req, registry.EndpointChatCompletions)
 	if rec.Code == 200 {
 		t.Fatal("expected the unrelated error to surface, not a false-positive heal")
+	}
+}
+
+func TestGatewayReasoningDefault(t *testing.T) {
+	var received []map[string]json.RawMessage
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var body map[string]json.RawMessage
+		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+			t.Fatal(err)
+		}
+		received = append(received, body)
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"model":"test","choices":[{"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}]}`))
+	}))
+	defer upstream.Close()
+	px, _, _ := newTestStack(t, upstream, []config.Provider{
+		{ID: "one", BaseURL: upstream.URL, Model: "test", Enabled: true, Weight: 1},
+	}, nil)
+	for _, payload := range []string{
+		`{"model":"one","messages":[{"role":"user","content":"Hi"}]}`,
+		`{"model":"one","messages":[{"role":"user","content":"Hi"}],"reasoning_effort":"high"}`,
+		`{"model":"one","messages":[{"role":"user","content":"Hi"}],"reasoning":{"effort":"none"}}`,
+	} {
+		req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(payload))
+		req.Header.Set("Content-Type", "application/json")
+		rec := httptest.NewRecorder()
+		px.ServeHTTP(rec, req, registry.EndpointChatCompletions)
+		if rec.Code != http.StatusOK {
+			t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+		}
+	}
+	if len(received) != 3 || string(received[0]["reasoning_effort"]) != `"low"` ||
+		string(received[1]["reasoning_effort"]) != `"high"` ||
+		string(received[2]["reasoning"]) != `{"effort":"none"}` || received[2]["reasoning_effort"] != nil {
+		t.Fatalf("unexpected reasoning config: %v", received)
+	}
+	var native map[string]json.RawMessage
+	if err := json.Unmarshal(defaultReasoningLow([]byte(`{"model":"one","input":"Hello"}`), true), &native); err != nil || string(native["reasoning"]) != `{"effort":"low"}` {
+		t.Fatalf("native Responses default: %v, %v", native, err)
 	}
 }

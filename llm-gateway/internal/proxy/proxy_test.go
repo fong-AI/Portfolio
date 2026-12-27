@@ -73,6 +73,28 @@ func TestRewriteModelSplice(t *testing.T) {
 	}
 }
 
+func TestAnonymousProviderOmitsAuthorization(t *testing.T) {
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Header.Get("Authorization") != "" {
+			http.Error(w, "unexpected authorization", http.StatusUnauthorized)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.Write([]byte(`{"model":"free","choices":[{"message":{"role":"assistant","content":"OK"},"finish_reason":"stop"}]}`))
+	}))
+	defer upstream.Close()
+	px, _, _ := newTestStack(t, upstream, []config.Provider{
+		{ID: "anonymous", BaseURL: upstream.URL, Model: "free", Weight: 1, Enabled: true},
+	}, nil)
+	req := httptest.NewRequest("POST", "/v1/chat/completions", strings.NewReader(`{"model":"anonymous","messages":[{"role":"user","content":"hi"}]}`))
+	req.Header.Set("Content-Type", "application/json")
+	rec := httptest.NewRecorder()
+	px.ServeHTTP(rec, req, registry.EndpointChatCompletions)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", rec.Code, rec.Body.String())
+	}
+}
+
 func TestSingleProviderPassthrough(t *testing.T) {
 	var sawModel, sawAuth string
 	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

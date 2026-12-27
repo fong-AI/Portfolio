@@ -8,6 +8,31 @@ import (
 	"strings"
 )
 
+// defaultReasoningLow supplies the gateway default without overriding a caller's
+// explicit reasoning configuration.
+func defaultReasoningLow(body []byte, nativeResponses bool) []byte {
+	var fields map[string]json.RawMessage
+	if err := json.Unmarshal(body, &fields); err != nil || fields == nil {
+		return body
+	}
+	if _, ok := fields["reasoning_effort"]; ok {
+		return body
+	}
+	if _, ok := fields["reasoning"]; ok {
+		return body
+	}
+	if nativeResponses {
+		fields["reasoning"] = json.RawMessage(`{"effort":"low"}`)
+	} else {
+		fields["reasoning_effort"] = json.RawMessage(`"low"`)
+	}
+	result, err := json.Marshal(fields)
+	if err != nil {
+		return body
+	}
+	return result
+}
+
 // resolveReasoningEffortNone reports whether this account was previously
 // LEARNED (via a live tryReasoningEffortHeal) to need reasoning_effort forced
 // to "none" whenever the request carries a "tools" array. Mirrors

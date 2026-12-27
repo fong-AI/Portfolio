@@ -65,10 +65,11 @@ const defaultAttemptBackoffBase = 100 * time.Millisecond
 const attemptBackoffCap = 2 * time.Second
 
 type Proxy struct {
-	registry *registry.Registry
-	store    *store.Store
-	client   *http.Client
-	timeout  time.Duration
+	registry       *registry.Registry
+	openRouterFree openRouterFreeCatalog
+	store          *store.Store
+	client         *http.Client
+	timeout        time.Duration
 	// modelAliases maps names clients might send that match no provider/combo to
 	// the name of the provider/combo that should actually serve the request.
 	modelAliases map[string]string
@@ -316,6 +317,17 @@ func (p *Proxy) ServeHTTP(w http.ResponseWriter, r *http.Request, endpoint strin
 	var plan *rotationPlan
 	if combo != nil {
 		plan = p.newRotationPlan(combo, endpoint)
+		if combo.ID == "free" && (endpoint == registry.EndpointChatCompletions || endpoint == registry.EndpointResponses) {
+			catalogCtx, cancel := context.WithTimeout(r.Context(), 10*time.Second)
+			ranked, err := p.rankedFreeMembers(catalogCtx, plan.members, info.Raw)
+			cancel()
+			if err != nil {
+				writeError(w, http.StatusBadRequest, err.Error(), "invalid_request_error")
+				return
+			}
+			plan.members = ranked
+			plan.rotation = config.Priority
+		}
 	}
 
 	// Attempt budget: sized off each unit's actual account pool rather than a flat
@@ -472,13 +484,19 @@ attemptLoop:
 		// model lives partly on the member and partly on the account itself.
 		var account config.Account
 		var ok bool
+		rankedOpenRouter := plan != nil && plan.comboID == "free" && member != nil && isOpenRouterFreeProvider(upstream.ID) && member.Model != ""
+		accountSkips := triedAccounts
+		if rankedOpenRouter {
+			accountSkips = nil // the same key can serve another model
+			triedMembers[memberKey(*member)] = true
+		}
 		if member != nil && member.AccountID != "" {
-			account, ok = p.registry.PinnedAccount(upstream, member.AccountID, p.registry.Health(), triedAccounts)
+			account, ok = p.registry.PinnedAccount(upstream, member.AccountID, p.registry.Health(), accountSkips)
 		} else {
-			account, ok = p.registry.NextAccount(upstream, p.registry.Health(), triedAccounts)
+			account, ok = p.registry.NextAccount(upstream, p.registry.Health(), accountSkips)
 		}
 		if !ok {
-			if member != nil && member.AccountID != "" {
+			if rankedOpenRouter || (member != nil && member.AccountID != "") {
 				// Only this pinned key is out (tried/disabled/cooling); same-provider
 				// siblings pinned to other keys must stay reachable.
 				journal("%s: pinned key %s unavailable (cooling down or already tried)", upstream.ID, member.AccountID)
@@ -538,7 +556,9 @@ attemptLoop:
 			cancelAttempt()
 			continue
 		}
-		triedAccounts[account.ID] = true
+		if !rankedOpenRouter {
+			triedAccounts[account.ID] = true
+		}
 		authKey := account.AuthKey
 
 		// logID tags log entries with the account that actually served the response
@@ -578,6 +598,10 @@ attemptLoop:
 			body = rewritten
 		}
 
+		if endpoint == registry.EndpointChatCompletions || endpoint == registry.EndpointResponses {
+			body = defaultReasoningLow(body, nativeThisAttempt)
+		}
+
 		// Proactive smart-mode applies (below) rewrite chat-completions field
 		// names; a native Responses-shape body has different fields
 		// (max_output_tokens, reasoning.effort) and must be left untouched.
@@ -601,6 +625,35 @@ attemptLoop:
 				if fixed, ok := applyReasoningEffortNone(body); ok {
 					body = fixed
 				}
+			}
+		}
+
+		managedFree := isOpenRouterFreeProvider(upstream.ID)
+		var freeModels []string
+		if managedFree {
+			if strings.TrimRight(upstream.BaseURL, "/") != openRouterBaseURL ||
+				(endpoint != registry.EndpointChatCompletions && endpoint != registry.EndpointResponses) {
+				writeError(w, http.StatusBadRequest, "OpenRouter free route supports chat and responses on its configured OpenRouter endpoint", "invalid_request_error")
+				return
+			}
+			var status int
+			var err error
+			pinnedModel := ""
+			if rankedOpenRouter {
+				pinnedModel = member.Model
+			}
+			body, freeModels, status, err = p.prepareOpenRouterFree(budgetCtx, body, authKey, pinnedModel)
+			if err != nil {
+				if status == http.StatusServiceUnavailable && plan != nil {
+					journal("%s: %v", logID, err)
+					if !rankedOpenRouter {
+						triedProviders[upstream.ID] = true
+					}
+					cancelAttempt()
+					continue
+				}
+				writeError(w, status, err.Error(), "gateway_error")
+				return
 			}
 		}
 
@@ -646,7 +699,9 @@ attemptLoop:
 			continue
 		}
 		upReq.Header.Set("Content-Type", "application/json")
-		upReq.Header.Set("Authorization", "Bearer "+authKey)
+		if authKey != "" {
+			upReq.Header.Set("Authorization", "Bearer "+authKey)
+		}
 		upReq.Header.Set("Accept", "text/event-stream, application/json")
 		upReq.Header.Set("X-Accel-Buffering", "no")
 
@@ -671,10 +726,20 @@ attemptLoop:
 			continue
 		}
 		dispatch := egress.client
+		if managedFree {
+			direct := *dispatch
+			direct.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+			dispatch = &direct
+		}
 
 		start := time.Now()
 		dispatchedLast = true
-		resp, err := dispatch.Do(upReq)
+		var resp *http.Response
+		if managedFree {
+			resp, body, err = p.dispatchOpenRouterFree(r.Context(), budgetCtx, dispatch, upReq, body, freeModels, info.Stream, journal)
+		} else {
+			resp, err = dispatch.Do(upReq)
+		}
 		if err != nil {
 			// Client-initiated abort (Esc) or parent deadline: the caller is gone, so
 			// rotating to another provider is wasted and would even fire after the
@@ -682,6 +747,11 @@ attemptLoop:
 			if errors.Is(err, context.Canceled) || r.Context().Err() != nil {
 				slog.Info("client aborted upstream dispatch", "provider", upstream.ID)
 				return
+			}
+			if rankedOpenRouter {
+				journal("%s: OpenRouter model %s failed: %v", logID, model, err)
+				cancelAttempt()
+				continue
 			}
 			// Transport-level failure (conn refused, dial timeout, header timeout):
 			// the endpoint itself is unreachable, not the key.
@@ -745,8 +815,8 @@ attemptLoop:
 		// (1 + 4 heals) in the worst case where every heal matches but none fully
 		// fixes the request.
 		var healNote, healURL string
-		if endpoint == registry.EndpointChatCompletions ||
-			(endpoint == registry.EndpointResponses && !nativeThisAttempt) {
+		if !managedFree && (endpoint == registry.EndpointChatCompletions ||
+			(endpoint == registry.EndpointResponses && !nativeThisAttempt)) {
 			// Heal redispatches must be bounded even on the streaming path, where
 			// attemptCtx is the unbounded client context: a hung heal redispatch
 			// otherwise holds the handler (and its socket) until the client
@@ -834,6 +904,22 @@ attemptLoop:
 		// happened to be picked first. Before this fix, plan == nil short-circuited
 		// straight to the client on the very first retryable response and never
 		// gave sibling keys a chance.
+		if plan != nil && (managedFree || freePriorityCombo(plan.comboID)) && (resp.StatusCode < 200 || resp.StatusCode >= 300) {
+			peek, _ := io.ReadAll(io.LimitReader(resp.Body, 2<<10))
+			resp.Body.Close()
+			lastFailStatus, lastFailLogID = resp.StatusCode, logID
+			lastFailHeaders, lastFailBody = resp.Header.Clone(), peek
+			lastFailContentType = resp.Header.Get("Content-Type")
+			if !rankedOpenRouter || freeAccountUnavailable(resp, peek) {
+				p.registry.Health().RecordAccountFailure(upstream.ID, account.ID)
+			}
+			if managedFree && !rankedOpenRouter {
+				triedProviders[upstream.ID] = true
+			}
+			journal("%s: model %s failed; moving to next eligible fallback (HTTP %d)", logID, model, resp.StatusCode)
+			cancelAttempt()
+			continue
+		}
 		if p.registry.Health().IsRetryable(resp.StatusCode) {
 			peek, _ := io.ReadAll(io.LimitReader(resp.Body, 2<<10))
 			_, _ = io.Copy(io.Discard, resp.Body) // drain so the socket can be reused

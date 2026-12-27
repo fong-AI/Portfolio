@@ -7,6 +7,10 @@ gateway.db
 *.db
 *.db-shm
 *.db-wal
+*.db-journal
+*.sql
+*.log
+*.key
 
 # OS / editor
 .DS_Store

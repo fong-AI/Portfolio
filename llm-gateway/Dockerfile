@@ -2,7 +2,7 @@
 
 # --platform=$BUILDPLATFORM: run the (Go) builder natively on the build host's
 # arch instead of emulating it under QEMU — GOARCH cross-compiles anyway.
-FROM --platform=$BUILDPLATFORM golang:1.25-alpine AS builder
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS builder
 WORKDIR /src
 # TARGETOS/TARGETARCH are BuildKit predefined build args: they are only visible
 # inside a stage that redeclares them. Without these ARG lines both expanded to

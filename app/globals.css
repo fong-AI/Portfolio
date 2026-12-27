@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "../llm-gateway";
+@source not "../chatpgp";
 
 @theme {
   --color-ink-0: #0B0C0E;
@@ -144,3 +146,35 @@ body {
 #pgp-chat-link:hover,#pgp-chat-link:focus-visible{background:white;color:black}
 #pgp-chat-link:focus-visible{outline:2px solid white;outline-offset:4px}
 @media(max-width:767px){#pgp-chat-link{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:46px;height:46px;padding:0;border-radius:15px}#pgp-chat-link span{display:none}}
+
+#pgp-chat-link { cursor: pointer; }
+#pgp-chat {
+  position: fixed;
+  inset: auto 40px 32px auto;
+  margin: 0;
+  width: min(396px, 100vw - 24px);
+  height: min(600px, 100dvh - 64px);
+  padding: 0;
+  border: 1px solid #ffffff38;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #131519;
+  box-shadow: 0 14px 55px #0008;
+}
+#pgp-chat :is(button, a) {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  border-radius: 12px;
+}
+#pgp-chat :is(button, a):hover { background: #ffffff18; }
+#pgp-chat iframe { display: block; width: 100%; height: calc(100% - 44px); }
+@media (max-width: 767px) {
+  #pgp-chat {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    height: min(600px, 100dvh - 24px - env(safe-area-inset-bottom));
+  }
+}

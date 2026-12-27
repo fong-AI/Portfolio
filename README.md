@@ -1,4 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Pham Gia Phong | Portfolio
+
+The Next.js portfolio opens [ChatPGP](chatpgp/) in a popup. Its chat API uses the [Go LLM gateway](llm-gateway/). The Next.js build only exports the portfolio. Deploy the chat page and gateway separately.
+
+| Directory | Purpose |
+| --- | --- |
+| `app/`, `components/`, `data/` | Portfolio and popup |
+| [chatpgp](chatpgp/) | Standalone chat UI, public profile and evaluation scripts |
+| [llm-gateway](llm-gateway/) | Model routing, fallback, streaming and OpenTelemetry |
+
+Run `npm ci` and `npm run build` from the repository root. To test the gateway, run `go test ./...` from `llm-gateway/`.
 
 ## Getting Started
 

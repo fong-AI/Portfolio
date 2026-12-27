@@ -1,5 +1,7 @@
 # LLM Gateway
 
+Based on [foxy1402/llm-gateway](https://github.com/foxy1402/llm-gateway/tree/2c4aa6b4ffd5d9e3cc6ab1978f0f4c3a46bb9ae1) (MIT). This copy includes ChatPGP routing, provider fallback and telemetry. Run commands below from this directory.
+
 A minimal-dependency Go service that aggregates multiple free/custom LLM provider endpoints behind a single **OpenAI-compatible** API. Callers use it exactly like the OpenAI API; the gateway routes each request to a real upstream, rotating across a pool and falling back on failure.
 
 Configuration (providers, combos, settings) lives in an embedded SQLite database and is edited live through the built-in web dashboard. Everything can also be exported/imported as plain SQL for backup or version control.
@@ -28,17 +30,20 @@ Configuration (providers, combos, settings) lives in an embedded SQLite database
 ### Docker
 
 ```bash
+export GATEWAY_API_KEY=$(openssl rand -hex 32)
+export DASHBOARD_PASSWORD=$(openssl rand -hex 24)
+docker build -t chatpgp-gateway .
 docker run \
-  -e GATEWAY_API_KEY=gw-your-secret \
-  -e DASHBOARD_PASSWORD=admin123 \
+  -e GATEWAY_API_KEY \
+  -e DASHBOARD_PASSWORD \
   -e DASHBOARD_SECRET=$(head -c 32 /dev/urandom | base64) \
   -e DB_PATH=/data/gateway.db \
   -v gateway_data:/data \
-  -p 8080:8080 \
-  ghcr.io/foxy1402/llm-gateway:latest
+  -p 127.0.0.1:8080:8080 \
+  chatpgp-gateway
 ```
 
-Then open `http://localhost:8080/dashboard/` and sign in with `DASHBOARD_PASSWORD`. The `latest` tag is rebuilt on every push to `main`/`master` and ships `linux/amd64` + `linux/arm64`.
+Then open `http://localhost:8080/dashboard/` and sign in with `DASHBOARD_PASSWORD`.
 
 **Data directory permissions:** the image runs as the distroless `nonroot` user (uid/gid 65532) and bakes in a `/data` dir owned by that user. A named Docker volume (`-v gateway_data:/data`) inherits that owner on first mount, so it "just works." On a PaaS that mounts a *different* path or forces a root-owned volume, the gateway can't write SQLite and exits with `unable to open database file (14)`. Fixes, in order of preference:
 
@@ -48,11 +53,11 @@ Then open `http://localhost:8080/dashboard/` and sign in with `DASHBOARD_PASSWOR
 
 ### From source
 
-Requires Go 1.25+ (per `go.mod` and the `modernc.org/sqlite v1.55` dependency).
+Requires Go 1.26+ (per `go.mod` and the `modernc.org/sqlite v1.55` dependency).
 
 ```bash
-export GATEWAY_API_KEY=gw-your-secret
-export DASHBOARD_PASSWORD=admin123
+export GATEWAY_API_KEY=$(openssl rand -hex 32)
+export DASHBOARD_PASSWORD=$(openssl rand -hex 24)
 export DASHBOARD_SECRET=$(openssl rand -base64 32)   # or see table below for Windows
 go run ./cmd/gateway
 ```
@@ -61,23 +66,7 @@ On first boot the SQLite DB is created empty. Add providers and combos via the d
 
 ### Docker Compose / Portainer
 
-See [`docker-compose.example.yml`](docker-compose.example.yml):
-
-```yaml
-services:
-  gateway:
-    image: ghcr.io/foxy1402/llm-gateway:latest
-    ports: ["8080:8080"]
-    environment:
-      GATEWAY_API_KEY: "gw-change-me"
-      DASHBOARD_PASSWORD: "change-me"
-      DASHBOARD_SECRET: "a-random-32-char-string-goes-here"
-      DB_PATH: "/data/gateway.db"
-    volumes: ["gateway_data:/data"]
-    restart: unless-stopped
-volumes:
-  gateway_data:
-```
+Set `GATEWAY_API_KEY`, `DASHBOARD_PASSWORD` and `DASHBOARD_SECRET` in your environment. Run `docker compose -f docker-compose.example.yml up --build` from this directory. See [the Compose file](docker-compose.example.yml).
 
 ## Environment variables
 

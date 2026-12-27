@@ -1,3 +1,4 @@
+import { ExternalLink, X } from "lucide-react"
 import Navbar from "@/components/Navbar"
 import Hero from "@/components/Hero"
 import Projects from "@/components/Projects"
@@ -70,17 +71,29 @@ export default function Home() {
         {/* Minimalist Footer */}
         <Footer />
       </div>
-      <a
+      <button
+        type="button"
         id="pgp-chat-link"
-        href="https://45.79.214.98/chat/"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Open ChatPGP in a new tab"
+        popoverTarget="pgp-chat"
+        aria-label="ChatPGP"
         title="ChatPGP"
       >
         <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M12 2C5.8 2 1.5 6 1.5 11.4c0 2.9 1.3 5.2 3.5 7l-.8 3.2c-.13.54.35.87.86.65l4.4-1.92c.8.16 1.65.25 2.54.25 6.1 0 10.5-3.93 10.5-9.18S18.1 2 12 2ZM8 10a1.28 1.28 0 1 0 0 2.56A1.28 1.28 0 1 0 8 10Zm4 0a1.28 1.28 0 1 0 0 2.56A1.28 1.28 0 1 0 12 10Zm4 0a1.28 1.28 0 1 0 0 2.56A1.28 1.28 0 1 0 16 10Z"/></svg>
         <span>Chat</span>
-      </a>
+      </button>
+      <section id="pgp-chat" popover="auto" role="dialog" aria-label="ChatPGP">
+        <div className="flex items-center justify-end gap-1 px-2 text-white">
+          <a href="https://45.79.214.98/chat/" target="_blank" rel="noopener noreferrer"
+            aria-label="Open ChatPGP in a new tab" title="Open ChatPGP in a new tab">
+            <ExternalLink size={17} />
+          </a>
+          <button type="button" popoverTarget="pgp-chat" popoverTargetAction="hide"
+            aria-label="Close ChatPGP" title="Close ChatPGP">
+            <X size={20} />
+          </button>
+        </div>
+        <iframe title="ChatPGP" src="https://45.79.214.98/chat/" loading="lazy" />
+      </section>
     </div>
   )
 }

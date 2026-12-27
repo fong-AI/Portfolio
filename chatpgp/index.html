@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>ChatPGP</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #111827;
+      background: #fff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --ink: #111827;
+      --muted: #687385;
+      --line: #d6dce5;
+      --blue: #1648d8;
+      --blue-soft: #f2f6ff;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; }
+    body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+    .topbar {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 0 clamp(20px, 3vw, 42px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { color: var(--blue); font-size: 34px; font-weight: 720; letter-spacing: -.045em; white-space: nowrap; }
+    .model { padding-left: 24px; border-left: 1px solid var(--line); font-size: 22px; font-weight: 650; min-width: 0; overflow-wrap: anywhere; }
+    .server-status { margin-left: auto; display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 18px; white-space: nowrap; }
+    .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #8792a3; flex: 0 0 auto; }
+    .server-status[data-ready="true"] .status-dot { background: #16844a; }
+    .server-status[data-ready="false"] .status-dot { background: #c0392b; }
+    main { flex: 1; min-height: 0; display: flex; flex-direction: column; width: 100%; max-width: 1440px; margin: 0 auto; padding: 0 20px; }
+    .conversation { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; padding: 28px 0; }
+    .empty { margin: auto; max-width: 720px; padding: 30px 16px; text-align: center; }
+    .empty h1 { margin: 0 0 14px; color: var(--ink); font-size: clamp(32px, 4vw, 48px); line-height: 1.12; letter-spacing: -.055em; font-weight: 720; }
+    .empty p { margin: 0; color: var(--muted); font-size: clamp(17px, 2vw, 21px); line-height: 1.55; }
+    .message { width: 100%; max-width: 800px; margin: 18px auto; display: flex; }
+    .message.user { justify-content: flex-end; }
+    .bubble { max-width: min(78%, 720px); line-height: 1.7; font-size: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .message.user .bubble { padding: 14px 18px; border-radius: 18px 18px 4px 18px; background: var(--blue-soft); }
+    .message.assistant .bubble { padding: 8px 0; }
+    .compose { padding: 10px 0 max(26px, env(safe-area-inset-bottom)); }
+    .speed { min-height: 48px; display: flex; align-items: center; gap: 16px; margin-bottom: 16px; padding: 0 16px; border: 1px solid var(--line); border-radius: 9px; color: var(--ink); font-size: 18px; }
+    .speed-label { font-weight: 650; }
+    .speed-value { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .composer-row { display: flex; align-items: stretch; gap: 12px; }
+    textarea {
+      flex: 1;
+      min-width: 0;
+      min-height: 74px;
+      max-height: 180px;
+      resize: none;
+      padding: 17px 20px;
+      border: 1px solid #aeb8c8;
+      border-radius: 13px;
+      outline: none;
+      color: var(--ink);
+      background: #fff;
+      font: inherit;
+      font-size: 20px;
+      line-height: 1.45;
+      box-shadow: 0 1px 2px rgb(17 24 39 / 5%);
+    }
+    textarea::placeholder { color: #6d7684; opacity: 1; }
+    textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgb(22 72 216 / 13%); }
+    button {
+      min-width: 104px;
+      border: 0;
+      border-radius: 13px;
+      padding: 0 24px;
+      color: #fff;
+      background: var(--blue);
+      font: inherit;
+      font-size: 20px;
+      font-weight: 650;
+      cursor: pointer;
+      transition: background-color .15s ease, opacity .15s ease;
+    }
+    button:hover { background: #103dbb; }
+    button:focus-visible { outline: 3px solid rgb(22 72 216 / 32%); outline-offset: 3px; }
+    button:disabled { opacity: .62; cursor: wait; }
+    @media (max-width: 600px) {
+      .topbar { min-height: 0; flex-wrap: wrap; gap: 12px 16px; padding: 17px 20px; }
+      .brand { font-size: 22px; }
+      .model { padding-left: 16px; font-size: 15px; }
+      .server-status { width: 100%; margin-left: 0; font-size: 14px; }
+      main { padding: 0 16px; }
+      .conversation { padding: 12px 0; }
+      .empty { padding: 20px 4px; }
+      .empty h1 { font-size: 31px; }
+      .empty p { font-size: 16px; }
+      .bubble { max-width: 90%; font-size: 15px; }
+      .compose { padding-top: 8px; }
+      .speed { min-height: 44px; margin-bottom: 12px; padding: 0 8px; font-size: 14px; }
+      .composer-row { gap: 9px; }
+      textarea { min-height: 62px; padding: 16px 13px; font-size: 16px; }
+      button { min-width: 72px; padding: 0 14px; font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    .speed{flex-wrap:wrap;gap:6px 14px;padding:6px 8px;font-size:14px}
+    #modes{display:flex;gap:3px;background:#eef2f8;padding:3px;border-radius:8px}
+    #modes button{min-width:66px;min-height:34px;height:auto;padding:6px 12px;border:0;border-radius:6px;background:transparent;color:#475569;font:600 14px system-ui}
+    #modes button[aria-pressed=true]{background:var(--blue);color:white}
+    #modes button:disabled{opacity:1}
+    @media(max-width:600px){.speed-value{font-size:12px;flex:1;min-width:110px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">ChatPGP</div>
+    <div class="model" id="modelLabel" aria-live="polite">Đang chờ model</div>
+    <div class="server-status" id="serverStatus" role="status" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span><span id="serverLabel">Đang kiểm tra…</span>
+    </div>
+  </header>
+  <main>
+    <section class="conversation" id="conversation" aria-live="polite" aria-label="Cuộc trò chuyện">
+      <div class="empty" id="emptyState">
+        <h1>Bắt đầu trò chuyện</h1>
+        <p>Hỏi về Phong, kinh nghiệm, dự án hoặc kỹ năng. ChatPGP sẽ trả lời dựa trên hồ sơ portfolio.</p>
+      </div>
+    </section>
+    <form class="compose" id="chatForm">
+      <div class="speed"><div id="modes" role="group" aria-label="Chế độ trả lời">
+        <button type="button" aria-pressed="false" title="Ưu tiên model lớn">Smart</button>
+        <button type="button" aria-pressed="true" title="Ưu tiên phản hồi nhanh">Fast</button>
+      </div><output class="speed-value" id="speedValue"></output></div>
+      <div class="composer-row">
+        <textarea id="prompt" rows="1" placeholder="Nhập câu hỏi của bạn…" aria-label="Nhập câu hỏi của bạn" required></textarea>
+        <button id="sendButton" type="submit">Gửi</button>
+      </div>
+    </form>
+  </main>
+  <script>
+    const API = "/chat/api/gateway";
+    const history = [{role:"system", content:""}];
+    const form = document.getElementById("chatForm");
+    const promptBox = document.getElementById("prompt");
+    const conversation = document.getElementById("conversation");
+    const emptyState = document.getElementById("emptyState");
+    const sendButton = document.getElementById("sendButton");
+    const speedValue = document.getElementById("speedValue");
+    const statusBox = document.getElementById("serverStatus");
+    const statusLabel = document.getElementById("serverLabel");
+    const modelLabel = document.getElementById("modelLabel");
+
+    const modes = Array.from(document.querySelectorAll("#modes button"));
+    const smart = ["openrouter-free", 7500, "OpenRouter"];
+    const fast = ["groq-gpt-oss-120b", 3000, "Groq GPT-OSS 120B"];
+    const fastRoutes = [];
+    const cooldown = new Map();
+    let mode = "Fast";
+    function selectMode(button) {
+      mode = button.textContent;
+      for (const b of modes) b.setAttribute("aria-pressed", String(b === button));
+      speedValue.textContent = mode === "Smart" ? "Ưu tiên model lớn" : "Ưu tiên tốc độ";
+    }
+    modes.forEach(b => b.onclick = () => selectMode(b));
+    selectMode(modes[1]);
+    sendButton.disabled = true;
+
+    async function checkServer() {
+      try {
+        const [response, profileResponse] = await Promise.all([
+          fetch(API + "/models", {credentials:"same-origin", cache:"no-store"}),
+          fetch("/chat/profile.md", {credentials:"same-origin", cache:"no-store"})
+        ]);
+        if (!response.ok || !profileResponse.ok) throw new Error("Model or profile unavailable");
+        const models = await response.json();
+        const available = new Map(models.data.map(model => [model.id, model]));
+        const fallback = available.get("fast-fallback");
+        fastRoutes.length = 0;
+        if (available.has(fast[0])) fastRoutes.push(fast);
+        if (fallback) fastRoutes.push([fallback.id, 2000, fallback.description || "model dự phòng"]);
+        if (!available.has(smart[0]) || !fastRoutes.length) throw new Error("Gateway chat route unavailable");
+        history[0].content = await profileResponse.text();
+        statusBox.dataset.ready = "true";
+        statusLabel.textContent = "Máy chủ sẵn sàng · hồ sơ Phong đã nạp";
+        sendButton.disabled = false;
+      } catch (_) {
+        statusBox.dataset.ready = "false";
+        statusLabel.textContent = "Không tải được model hoặc hồ sơ";
+      }
+    }
+
+    function addMessage(role, text) {
+      if (emptyState) emptyState.remove();
+      const row = document.createElement("article");
+      row.className = "message " + role;
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.textContent = text || "";
+      row.appendChild(bubble);
+      conversation.appendChild(row);
+      conversation.scrollTop = conversation.scrollHeight;
+      return bubble;
+    }
+
+    function handleEvent(event, bubble, assistant) {
+      const data = event.split(/\r?\n/)
+        .filter(line => line.startsWith("data:"))
+        .map(line => line.slice(5).trimStart())
+        .join("\n");
+      if (!data) return;
+      if (data === "[DONE]") {
+        assistant.done = true;
+        return;
+      }
+      const packet = JSON.parse(data);
+      if (packet.error || (packet.choices || []).some(choice => choice.finish_reason === "error")) {
+        throw new Error("Model stream failed");
+      }
+      if (packet.model && packet.model !== "free") {
+        modelLabel.textContent = packet.model;
+      }
+      const choice = packet.choices && packet.choices[0];
+      const fragment = choice && choice.delta && choice.delta.content;
+      if (typeof fragment === "string" && fragment) {
+        assistant.raw += fragment;
+        assistant.content = assistant.prefix + assistant.raw.replace(/<think>[\s\S]*?(?:<\/think>|$)/g, "");
+        bubble.textContent = assistant.content;
+        conversation.scrollTop = conversation.scrollHeight;
+      }
+      if (packet.usage && Number.isFinite(packet.usage.completion_tokens)) {
+        assistant.tokens = packet.usage.completion_tokens;
+      }
+      if (choice && choice.finish_reason) {
+        assistant.finishReason = choice.finish_reason;
+        assistant.done = true;
+      }
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+      const text = promptBox.value.trim();
+      if (!text || sendButton.disabled) return;
+      addMessage("user", text);
+      history.push({role:"user", content:text});
+      const recent = [history[0]].concat(history.slice(1).slice(-12))
+        .map(({role, content}) => ({role, content}));
+      const assistant = {role:"assistant", content:"", raw:"", prefix:"", done:false, finishReason:null, tokens:null};
+      const bubble = addMessage("assistant", "");
+      history.push(assistant);
+      promptBox.value = "";
+      sendButton.disabled = true;
+      sendButton.textContent = "…";
+      speedValue.textContent = "";
+      modelLabel.textContent = "Đang chọn model…";
+      const started = performance.now();
+      modes.forEach(b => b.disabled = true);
+      let first;
+      const turn = Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,"0")).join("");
+      const routes = mode === "Smart" ? [smart, fast] : [...fastRoutes];
+      routes.push(["groq-qwen-27b", 3000, "Groq Qwen 27B"], ["cloudflare-gpt-oss-120b", 3000, "Cloudflare GPT-OSS 120B"], ["cloudflare-qwen-27b", 3500, "Cloudflare Qwen"]);
+      const responseDeadline = started + (mode === "Smart" ? 12000 : 7500);
+      try {
+        let messages = recent;
+        let totalTokens = 0;
+        let hasUsage = true;
+        // One continuation keeps a length-limited reply from ending silently.
+        for (let pass = 0; pass < 2; pass++) {
+          assistant.prefix = assistant.content;
+          let attempt = 0;
+          for (const [route, limit, label] of routes) {
+            if (cooldown.get(route) > Date.now() && limit) continue;
+            const remaining = responseDeadline - performance.now();
+            if (!first && remaining <= 0) break;
+            const attemptLimit = first ? limit : Math.min(limit, remaining);
+            modelLabel.textContent = "Đang thử " + label + "…";
+            const controller = new AbortController();
+            const timer = attemptLimit ? setTimeout(() => controller.abort(), attemptLimit) : null;
+            let visible = false;
+            try {
+              assistant.raw = "";
+              assistant.done = false;
+              assistant.finishReason = null;
+              assistant.tokens = null;
+              const response = await fetch(API + "/chat", {
+                method:"POST", signal:controller.signal,
+                credentials:"same-origin",
+                headers:{"Content-Type":"application/json","X-Chat-Turn":turn,"X-Chat-Attempt":String(++attempt)},
+                body:JSON.stringify({
+                  model:route,
+                  messages,
+                  stream:true,
+                  stream_options:{include_usage:true},
+                  max_tokens:4096,
+                  reasoning_effort:"low",
+                  temperature:0.2
+                })
+              });
+              if (!response.ok || !response.body) throw new Error("HTTP " + response.status);
+              const reader = response.body.getReader();
+              const decoder = new TextDecoder();
+              let buffer = "";
+              while (true) {
+                const part = await reader.read();
+                if (part.done) break;
+                buffer += decoder.decode(part.value, {stream:true});
+                const events = buffer.split(/\r?\n\r?\n/);
+                buffer = events.pop();
+                for (const item of events) handleEvent(item, bubble, assistant);
+                if (!visible && assistant.content.slice(assistant.prefix.length).trim()) {
+                  visible = true;
+                  clearTimeout(timer);
+                  first ||= ((performance.now()-started)/1000).toFixed(2);
+                  speedValue.textContent = mode + " · Chữ đầu " + first + "s";
+                }
+              }
+              buffer += decoder.decode();
+              if (buffer.trim()) handleEvent(buffer, bubble, assistant);
+              if (!assistant.done) throw new Error("Incomplete model response");
+              if (!assistant.content.slice(assistant.prefix.length).trim() && assistant.finishReason !== "length") throw new Error("Empty");
+              first ||= ((performance.now()-started)/1000).toFixed(2);
+              break;
+            } catch (error) {
+              controller.abort();
+              if (visible || !limit) throw error;
+              cooldown.set(route, Date.now()+120000);
+              assistant.content = assistant.prefix;
+              bubble.textContent = assistant.prefix;
+            } finally {
+              clearTimeout(timer);
+            }
+          }
+          if (assistant.tokens === null) hasUsage = false;
+          else totalTokens += assistant.tokens;
+          if (assistant.finishReason !== "length") break;
+          if (pass === 0) {
+            modelLabel.textContent = "Đang tiếp tục…";
+            if (assistant.content.trim()) {
+              messages = recent.concat(
+                {role:"assistant", content:assistant.content},
+                {role:"user", content:"Tiếp tục câu trả lời ngay từ đoạn đang dở, không lặp lại nội dung đã viết."}
+              );
+            } else {
+              messages = recent.slice(0, -1).concat({
+                role:"user",
+                content:text + "\nHãy trả lời trực tiếp, ngắn gọn và đầy đủ."
+              });
+            }
+          }
+        }
+        if (!assistant.content.trim()) throw new Error("Empty model response");
+        if (assistant.finishReason === "length") {
+          bubble.textContent = assistant.content + "\n\nĐã đạt giới hạn độ dài. Bạn có thể yêu cầu tiếp tục.";
+        }
+        const seconds = (performance.now() - started) / 1000;
+        speedValue.textContent = mode + " · Chữ đầu " + first + "s · Tổng " + seconds.toFixed(2) + "s"
+          + (hasUsage && seconds ? " · " + (totalTokens/seconds).toFixed(1) + " tok/s" : "");
+      } catch (error) {
+        bubble.textContent = assistant.content
+          ? assistant.content + "\n\nPhản hồi bị gián đoạn. Hãy thử lại."
+          : "Không gọi được model. Hãy thử lại.";
+        if (!assistant.content) modelLabel.textContent = "Không có phản hồi";
+        if (!assistant.content) history.pop();
+        speedValue.textContent = "";
+      } finally {
+        sendButton.disabled = false;
+        modes.forEach(b => b.disabled = false);
+        sendButton.textContent = "Gửi";
+        promptBox.focus();
+      }
+    });
+
+    promptBox.addEventListener("keydown", function(event) {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    promptBox.addEventListener("input", function() {
+      promptBox.style.height = "auto";
+      promptBox.style.height = Math.min(promptBox.scrollHeight, 180) + "px";
+    });
+    checkServer();
+  </script>
+</body>
+</html>
